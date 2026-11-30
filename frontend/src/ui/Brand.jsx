@@ -38,7 +38,7 @@ export function Logo({ to = '/', className, inverted = false, suffix }) {
       {suffix && (
         <span
           className={cn(
-            'code rounded-sm px-1.5 py-0.5 text-[11.5px] font-medium tracking-wider uppercase',
+            'code rounded-sm px-1.5 py-0.5 text-[11.5px] font-medium',
             inverted ? 'bg-accent text-accent-fg' : 'border border-slate-300 text-slate-600',
           )}
         >
@@ -59,7 +59,7 @@ export function Price({ price, mrp, size = 'md', className, showTaxNote = false 
       {discount > 0 && (
         <>
           <span className={cn('tabular text-slate-500 line-through', size === 'sm' ? 'text-xs' : 'text-sm')}>{formatINR(mrp)}</span>
-          <span className="rounded-sm bg-accent px-1.5 py-px font-display text-[0.7rem] font-extrabold text-accent-fg uppercase">Save {discount}%</span>
+          <span className="rounded-sm bg-accent px-1.5 py-px font-display text-[0.7rem] font-semibold text-accent-fg">Save {discount}%</span>
         </>
       )}
       {showTaxNote && <span className="basis-full text-xs text-slate-500">Inclusive of all taxes</span>}

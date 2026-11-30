@@ -61,7 +61,7 @@ export default function MyOrderDetailPage() {
     onSuccess: async ({ order, payment }) => {
       const payResult = await payForOrder({ order, payment, siteName })
       if (payResult.status === 'paid') {
-        toast.success('Payment received — thank you!')
+        toast.success('Payment received')
         const paid = await userApi.order(id)
         refresh(paid)
         trackPurchase(paid)
@@ -98,7 +98,7 @@ export default function MyOrderDetailPage() {
       />
 
       {justPlaced && (
-        <Alert tone="success" icon={CircleCheckBig} title="Order placed!" className="mb-5">
+        <Alert tone="success" icon={CircleCheckBig} title="Order placed" className="mb-5">
           {o.payment.method === 'cod'
             ? 'Pay in cash when it arrives. '
             : o.payment.method === 'partial'

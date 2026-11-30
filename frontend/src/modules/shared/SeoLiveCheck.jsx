@@ -79,7 +79,7 @@ export function SeoLiveCheck({ control, setValue, getValues, productId, preview 
         description="Updates as you type. Fix these now so the product ranks from day one."
         action={
           data && (
-            <span className={cn('rounded-full px-2.5 py-1 text-sm font-bold tabular ring-1 ring-inset transition-opacity', tone(data.score), isFetching && 'opacity-60')}>
+            <span className={cn('rounded-full px-2.5 py-1 text-sm font-semibold tabular ring-1 ring-inset transition-opacity', tone(data.score), isFetching && 'opacity-60')}>
               {data.score}/100
             </span>
           )

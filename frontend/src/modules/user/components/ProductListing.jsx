@@ -240,7 +240,7 @@ function chipLabel(key, value) {
 function FilterSection({ title, children }) {
   return (
     <section className="border-b border-slate-200 py-5 first:pt-0">
-      <h3 className="mb-3 font-display text-[13px] font-semibold tracking-[0.12em] text-slate-900 uppercase">{title}</h3>
+      <h3 className="mb-3 font-display text-[13px] font-semibold text-slate-900">{title}</h3>
       {children}
     </section>
   )

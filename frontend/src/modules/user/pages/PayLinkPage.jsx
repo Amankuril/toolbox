@@ -73,7 +73,7 @@ export default function PayLinkPage() {
       <title>{`Pay for your order | ${siteName}`}</title>
       <meta name="robots" content="noindex" />
       <p className="eyebrow">{link.sellers.join(', ')}</p>
-      <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-900">Your order</h1>
+      <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-slate-900">Your order</h1>
       <p className="mt-1 text-slate-600">Hi {link.customerName}, please review your order and pay securely below.</p>
 
       {closed && (
@@ -125,7 +125,7 @@ export default function PayLinkPage() {
             <dt className="text-slate-600">Delivery</dt>
             <dd className="tabular">{link.amounts.shipping ? formatINR(link.amounts.shipping) : 'Free'}</dd>
           </div>
-          <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
+          <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold text-slate-900">
             <dt>Total</dt>
             <dd className="tabular">{formatINR(link.amounts.total)}</dd>
           </div>

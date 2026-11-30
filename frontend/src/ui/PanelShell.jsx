@@ -22,7 +22,7 @@ export function PanelShell({ brand, nav, user, menuItems = [], onSignOut, banner
       {switcher}
       {nav.map((group, gi) => (
         <div key={gi} className="flex flex-col gap-0.5">
-          {group.title && <p className="code px-3 pb-1.5 text-[11px] tracking-[0.12em] text-secondary-fg/45 uppercase">{group.title}</p>}
+          {group.title && <p className="code px-3 pb-1.5 text-[11px] text-secondary-fg/45">{group.title}</p>}
           {group.items.map((item) => (
             <NavLink
               key={item.to}
@@ -41,7 +41,7 @@ export function PanelShell({ brand, nav, user, menuItems = [], onSignOut, banner
             >
               <item.icon />
               <span className="flex-1">{item.label}</span>
-              {item.badge > 0 && <span className="tabular rounded-full bg-accent px-2 text-[11px] font-bold text-accent-fg">{item.badge}</span>}
+              {item.badge > 0 && <span className="tabular rounded-full bg-accent px-2 text-[11px] font-semibold text-accent-fg">{item.badge}</span>}
             </NavLink>
           ))}
         </div>
@@ -70,7 +70,7 @@ export function PanelShell({ brand, nav, user, menuItems = [], onSignOut, banner
           <Menu
             trigger={
               <button type="button" className="flex items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-slate-100">
-                <span className="grid size-9 place-items-center rounded-md bg-secondary font-display text-sm font-bold text-accent uppercase">
+                <span className="grid size-9 place-items-center rounded-md bg-secondary font-display text-sm font-semibold text-accent">
                   {user.name?.[0] ?? '?'}
                 </span>
                 <span className="hidden min-w-0 sm:block">

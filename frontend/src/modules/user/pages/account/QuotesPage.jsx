@@ -28,7 +28,7 @@ export default function MyQuotesPage() {
   return (
     <>
       <title>Bulk quotes</title>
-      <h1 className="font-display text-3xl font-bold text-slate-900">Bulk quotes</h1>
+      <h1 className="font-display text-3xl font-semibold text-slate-900">Bulk quotes</h1>
       <p className="mt-1 text-sm text-slate-500">Request a quote from any product page when you need a large quantity.</p>
       <div className="mt-5">
         <FilterTabs value={f.status ?? ''} onChange={(status) => setF({ status })} options={TABS} counts={data?.meta?.counts} />

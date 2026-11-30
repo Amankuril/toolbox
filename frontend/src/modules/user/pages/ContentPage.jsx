@@ -34,7 +34,7 @@ export default function ContentPage() {
       <title>{`${page.seo.title ?? page.title} | ${siteName}`}</title>
       <meta name="description" content={description} />
       <p className="eyebrow">{siteName}</p>
-      <h1 className="mt-1 mb-8 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{page.title}</h1>
+      <h1 className="mt-1 mb-8 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{page.title}</h1>
       {page.key === 'support' && (supportPhone || supportEmail) && (
         <div className="mb-8 grid gap-3 sm:grid-cols-3">
           {supportPhone && (

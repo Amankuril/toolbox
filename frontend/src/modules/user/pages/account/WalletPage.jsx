@@ -60,7 +60,7 @@ export default function WalletPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900">Wallet</h1>
+        <h1 className="font-display text-2xl font-semibold text-slate-900">Wallet</h1>
         <p className="text-sm text-slate-600">Pay for orders from your balance, in full or in part. Refunds for wallet payments come back here instantly.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-[1fr_1.3fr]">

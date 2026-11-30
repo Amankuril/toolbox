@@ -44,7 +44,7 @@ export function ServiceStrip({ className }) {
               <Icon className="size-5" strokeWidth={1.7} />
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-bold text-slate-900">{title}</span>
+              <span className="block text-sm font-semibold text-slate-900">{title}</span>
               <span className="block text-xs text-slate-600">{text}</span>
             </span>
           </li>
@@ -83,7 +83,7 @@ export function StatsBand({ siteName, className }) {
   return (
     <section className={cn('mx-auto max-w-7xl px-4 sm:px-6', className)}>
       <div className="flex flex-col items-center gap-5 rounded-md bg-secondary px-6 py-7 text-secondary-fg sm:flex-row sm:justify-between">
-        <p className="text-center font-display text-xl font-bold sm:text-left">{siteName}, in numbers</p>
+        <p className="text-center font-display text-xl font-semibold sm:text-left">{siteName}, in numbers</p>
         <ul className="flex flex-wrap justify-center gap-x-10 gap-y-4">
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex items-center gap-3">

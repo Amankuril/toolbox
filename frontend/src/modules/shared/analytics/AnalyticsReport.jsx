@@ -297,7 +297,7 @@ export function AnalyticsReport({ title, description, queryKey, fetch, categorie
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-300 text-[0.7rem] font-semibold tracking-[0.07em] text-slate-600 uppercase">
+                  <tr className="border-b border-slate-300 text-[0.7rem] font-semibold text-slate-600">
                     <th className="px-4 py-3">Product</th>
                     <th className="px-4 py-3 text-right">Views</th>
                     <th className="px-4 py-3 text-right">Orders</th>

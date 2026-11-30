@@ -28,7 +28,7 @@ export function Dialog({ open, onOpenChange, trigger, title, description, childr
         <RDialog.Content className={cn(panel, widths[size], className)} {...guard}>
           <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
             <div>
-              <RDialog.Title className="font-display text-lg font-bold text-slate-900">{title}</RDialog.Title>
+              <RDialog.Title className="font-display text-lg font-semibold text-slate-900">{title}</RDialog.Title>
               {description ? (
                 <RDialog.Description className="mt-0.5 text-sm text-slate-500">{description}</RDialog.Description>
               ) : (

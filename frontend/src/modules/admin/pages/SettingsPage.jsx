@@ -196,7 +196,7 @@ function ThemePreview({ theme, module }) {
       <div style={vars} className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-sm">
         {module === 'user' ? (
           <div className="flex items-center justify-between bg-secondary px-4 py-3 text-secondary-fg">
-            <span className="font-bold">Storefront</span>
+            <span className="font-semibold">Storefront</span>
             <span className="rounded-md bg-white/10 px-2 py-1 text-xs">Search tools…</span>
           </div>
         ) : (
@@ -216,7 +216,7 @@ function ThemePreview({ theme, module }) {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-semibold text-slate-900">Bosch GSB 550 Impact Drill</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">
+                <p className="mt-1 text-lg font-semibold text-slate-900">
                   ₹3,499 <span className="text-sm font-normal text-slate-400 line-through">₹4,500</span>{' '}
                   <span className="text-sm font-semibold text-accent-ink">22% off</span>
                 </p>

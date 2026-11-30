@@ -44,7 +44,7 @@ export default function MyCouponsPage() {
 
   return (
     <div>
-      <h1 className="mb-1 font-display text-2xl font-bold text-slate-900">My coupons</h1>
+      <h1 className="mb-1 font-display text-2xl font-semibold text-slate-900">My coupons</h1>
       <p className="mb-6 text-sm text-slate-600">Offers sent to you. Apply one to your cart, or enter the code at checkout.</p>
       {isLoading ? (
         <div className="grid gap-3 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export default function MyCouponsPage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-display text-xl font-extrabold text-slate-900">{couponOffer(c)}</p>
+                    <p className="font-display text-xl font-semibold text-slate-900">{couponOffer(c)}</p>
                     <p className="text-xs text-slate-600">{couponConditions(c)}</p>
                   </div>
                   {c.isNew && usable && <Badge tone="accent">New</Badge>}
@@ -95,7 +95,7 @@ export default function MyCouponsPage() {
                   · sent {formatRelative(c.sentAt)}
                 </p>
                 <div className="mt-auto flex flex-wrap items-center gap-2">
-                  <button type="button" onClick={() => copy(c.code)} className="flex items-center gap-1.5 rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-sm font-bold text-slate-900 hover:border-slate-500">
+                  <button type="button" onClick={() => copy(c.code)} className="flex items-center gap-1.5 rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-sm font-semibold text-slate-900 hover:border-slate-500">
                     {c.code} <Copy className="size-3.5 text-slate-400" />
                   </button>
                   {usable && (

@@ -11,13 +11,13 @@ export const SEO_LIMITS = {
   ogDescription: { min: 50, max: 200, hard: 300 },
 }
 
-/** "60 characters. Great!" / "Too short" / "Too long", like the length guides in Shopify-style SEO editors. */
+/** "60 characters, a good length" / "Too short" / "Too long", like the length guides in Shopify-style SEO editors. */
 export function lengthVerdict(text, { min, max }) {
   const n = String(text ?? '').trim().length
   if (!n) return { tone: 'muted', message: 'Empty: the default is used' }
   if (n < min) return { tone: 'warn', message: `${n} characters. Too short, aim for ${min}–${max}.` }
   if (n > max) return { tone: 'warn', message: `${n} characters. Too long, Google may cut it after ${max}.` }
-  return { tone: 'good', message: `${n} characters. Great!` }
+  return { tone: 'good', message: `${n} characters, a good length` }
 }
 
 export function LengthHint({ text, limits }) {
@@ -74,7 +74,7 @@ export function SeoFields({ value, onChange, placeholder = {}, url, showPreview 
       </div>
       {showPreview && (
         <div className="self-start rounded-lg bg-slate-50 p-4">
-          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Google preview</p>
+          <p className="mb-2 text-xs font-semibold text-slate-500">Google preview</p>
           <GooglePreview url={url} title={v.title || placeholder.title} description={v.description || placeholder.description} />
         </div>
       )}
@@ -129,7 +129,7 @@ export function ProductSeoCard({ value, onChange, defaults, url, image }) {
               </Field>
             </div>
             <div className="self-start rounded-lg bg-slate-50 p-4">
-              <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Preview</p>
+              <p className="mb-2 text-xs font-semibold text-slate-500">Preview</p>
               <SharePreview
                 url={url}
                 image={image}

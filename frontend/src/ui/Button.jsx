@@ -9,7 +9,7 @@ import { Spinner } from './Spinner'
 const variants = {
   primary: 'bg-primary text-primary-fg hover:bg-primary-hover active:translate-y-px',
   secondary: 'bg-secondary text-secondary-fg hover:bg-secondary-hover active:translate-y-px',
-  accent: 'bg-accent font-bold text-accent-fg hover:brightness-[0.96] active:translate-y-px',
+  accent: 'bg-accent font-semibold text-accent-fg hover:brightness-[0.96] active:translate-y-px',
   strong: 'border-[1.5px] border-slate-900 bg-white text-slate-900 hover:bg-slate-900 hover:text-white',
   outline: 'border border-slate-300 bg-white text-slate-900 hover:border-slate-500 hover:bg-slate-50',
   soft: 'bg-primary-soft text-primary hover:bg-primary-muted',

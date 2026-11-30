@@ -249,7 +249,7 @@ export default function ProductsPage() {
                       {[p.brand, p.sku].filter(Boolean).join(' · ') || '—'}
                       {p.bulkPricing?.tiers?.length > 0 && (
                         <span
-                          className="inline-flex items-center gap-0.5 rounded bg-slate-100 px-1 text-[10px] font-semibold text-slate-600"
+                          className="inline-flex items-center gap-0.5 rounded bg-slate-100 px-1 text-[11px] font-semibold text-slate-600"
                           title="Has bulk pricing"
                         >
                           <Layers className="size-3" /> Bulk

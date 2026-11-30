@@ -12,7 +12,7 @@ export function PageHeader({ title, description, actions, back, className, meta 
           </Link>
         )}
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-slate-900 sm:text-[2rem]">{title}</h1>
+          <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-slate-900 sm:text-[2rem]">{title}</h1>
           {meta}
         </div>
         {description && <p className="mt-1 text-[0.9375rem] text-slate-600">{description}</p>}

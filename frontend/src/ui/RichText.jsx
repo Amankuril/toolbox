@@ -56,11 +56,11 @@ export function RichText({ text, className }) {
     <div className={cn('space-y-4 text-[0.95rem] leading-relaxed text-slate-700', className)}>
       {blocks.map((b, i) =>
         b.type === 'h2' ? (
-          <h2 key={i} className="pt-2 font-display text-xl font-bold text-slate-900">
+          <h2 key={i} className="pt-2 font-display text-xl font-semibold text-slate-900">
             {inline(b.text)}
           </h2>
         ) : b.type === 'h3' ? (
-          <h3 key={i} className="font-display text-base font-bold text-slate-900">
+          <h3 key={i} className="font-display text-base font-semibold text-slate-900">
             {inline(b.text)}
           </h3>
         ) : b.type === 'ul' ? (

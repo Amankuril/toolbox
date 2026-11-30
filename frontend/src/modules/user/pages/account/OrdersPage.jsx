@@ -18,7 +18,7 @@ export default function MyOrdersPage() {
   return (
     <>
       <title>My orders</title>
-      <h1 className="mb-5 text-2xl font-bold text-slate-900">My orders</h1>
+      <h1 className="mb-5 text-2xl font-semibold text-slate-900">My orders</h1>
       {isLoading ? (
         <Skeleton className="h-64" />
       ) : !data?.items.length ? (

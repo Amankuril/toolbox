@@ -263,7 +263,7 @@ export function Heatmap({ cells, title }) {
             ))}
             <span />
             {Array.from({ length: 24 }, (_, h) => (
-              <span key={h} className="text-center text-[10px] text-slate-400">
+              <span key={h} className="text-center text-[11px] text-slate-400">
                 {h % 3 === 0 ? hourLabel(h) : ''}
               </span>
             ))}

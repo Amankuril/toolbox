@@ -56,7 +56,7 @@ function Flow({ client, presetUsers, presetCoupon, onDone }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3 rounded-md bg-slate-50 p-3">
         <div className="min-w-0">
-          <p className="font-mono font-bold text-slate-900">{coupon.code}</p>
+          <p className="font-mono font-semibold text-slate-900">{coupon.code}</p>
           <p className="text-xs text-slate-600">
             {couponOffer(coupon)} · {couponConditions(coupon)}
           </p>
@@ -101,7 +101,7 @@ function CouponStep({ client, value, onPick }) {
           >
             <TicketPercent className="mt-0.5 size-5 shrink-0 text-primary" />
             <span className="min-w-0">
-              <span className="block font-mono font-bold text-slate-900">{c.code}</span>
+              <span className="block font-mono font-semibold text-slate-900">{c.code}</span>
               <span className="block text-sm text-slate-700">{couponOffer(c)}</span>
               <span className="block text-xs text-slate-500">{couponConditions(c)}</span>
             </span>

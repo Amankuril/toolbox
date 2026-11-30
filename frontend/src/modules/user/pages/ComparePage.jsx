@@ -233,7 +233,7 @@ export default function ComparePage() {
 
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[2rem]">Compare products</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[2rem]">Compare products</h1>
           <p className="mt-0.5 text-sm text-slate-600">
             {products.length} of {COMPARE_MAX} products
             {mixed && ' · from different categories, so some specifications won’t line up'}
@@ -291,7 +291,7 @@ export default function ComparePage() {
               <Fragment key={g.title}>
                 <tr>
                   <th colSpan={cols + 1} className="border-b-2 border-slate-900 pt-6 pb-2 text-left">
-                    <span className="sticky left-4 px-0 font-display text-sm font-bold tracking-wide text-slate-900 uppercase sm:left-0">{g.title}</span>
+                    <span className="sticky left-4 px-0 font-display text-sm font-semibold text-slate-900 sm:left-0">{g.title}</span>
                   </th>
                 </tr>
                 {g.rows.map((r) => {
@@ -351,7 +351,7 @@ function ProductHead({ product: p, onRemove }) {
           <Thumb src={p.image?.url} alt={p.image?.alt ?? p.name} className="size-full bg-transparent mix-blend-multiply" />
           {p.discountPercent >= 5 && <Sticker className="absolute top-2 left-2">Save {p.discountPercent}%</Sticker>}
         </div>
-        {p.brand && <p className="mt-2.5 text-[11px] font-bold tracking-[0.08em] text-slate-600 uppercase">{p.brand}</p>}
+        {p.brand && <p className="mt-2.5 text-[11px] font-semibold text-slate-600">{p.brand}</p>}
         <p className="mt-0.5 line-clamp-3 text-sm leading-snug font-semibold text-slate-900 group-hover:underline">{p.name}</p>
       </Link>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2">

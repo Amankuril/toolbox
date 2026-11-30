@@ -29,7 +29,7 @@ export function CheckoutSteps({ done = [], className }) {
         const dot = (
           <span
             className={cn(
-              'grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold transition-colors',
+              'grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-semibold transition-colors',
               isDone
                 ? 'border-primary bg-primary text-primary-fg'
                 : isCurrent
@@ -69,7 +69,7 @@ export function CheckoutHeader({ eyebrow, title, meta, steps, back }) {
       <div className="min-w-0">
         {back}
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-1 font-display text-[2rem] leading-none font-extrabold tracking-tight text-slate-900 sm:text-[2.5rem]">{title}</h1>
+        <h1 className="mt-1 font-display text-[2rem] leading-none font-semibold tracking-tight text-slate-900 sm:text-[2.5rem]">{title}</h1>
         {meta && <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">{meta}</p>}
       </div>
       {steps}
@@ -133,7 +133,7 @@ export function SellerGroupHeader({ seller, lines, index, count }) {
           <Store className="size-4" strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-slate-900">
+          <p className="truncate text-sm font-semibold text-slate-900">
             {count > 1 && <span className="code mr-2 text-xs text-slate-500">PARCEL {index + 1}</span>}
             {seller ? (
               <>
@@ -146,7 +146,7 @@ export function SellerGroupHeader({ seller, lines, index, count }) {
                   seller.name
                 )}
                 {seller.official && (
-                  <span className="ml-2 inline-flex items-center gap-1 rounded-sm bg-primary px-1.5 py-0.5 align-middle text-[10px] font-bold tracking-wide text-primary-fg uppercase">
+                  <span className="ml-2 inline-flex items-center gap-1 rounded-sm bg-primary px-1.5 py-0.5 align-middle text-[11px] font-semibold text-primary-fg">
                     <BadgeCheck className="size-3" /> Official
                   </span>
                 )}

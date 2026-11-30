@@ -38,7 +38,7 @@ export default function AddressesPage() {
     <>
       <title>Addresses</title>
       <div className="mb-5 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-slate-900">Addresses</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">Addresses</h1>
         {addresses?.length > 0 && (
           <Button onClick={() => setEditing('new')}>
             <Plus /> Add address

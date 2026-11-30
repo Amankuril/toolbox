@@ -37,7 +37,7 @@ export function WishlistButton({ product, variant = 'overlay', className }) {
       title={saved ? 'Saved to wishlist' : 'Save to wishlist'}
       onClick={() => wishlist.toggle(product)}
       className={cn(
-        'grid size-9 place-items-center rounded-full bg-white/95 shadow-[0_1px_2px_rgb(0_0_0/0.12)] ring-1 ring-slate-200 transition-transform hover:scale-105 active:scale-95',
+        'grid size-9 place-items-center rounded-full bg-white/95 shadow-[0_1px_2px_rgb(0_0_0/0.12)] ring-1 ring-slate-200 transition-[transform,background-color] hover:bg-white active:scale-95',
         className,
       )}
     >

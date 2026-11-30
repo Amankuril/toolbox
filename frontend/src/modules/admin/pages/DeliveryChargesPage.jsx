@@ -143,7 +143,7 @@ function Slabs({ slabs }) {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                    <tr className="border-b border-slate-200 text-left text-xs font-semibold text-slate-500">
                       <th className="w-10 py-2 pr-2">#</th>
                       <th className="py-2 pr-3">From amount</th>
                       <th className="py-2 pr-3">To amount</th>

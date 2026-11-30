@@ -107,7 +107,7 @@ function StoreSettingsForm({ store }) {
         title="Store settings"
         description="How your own store appears to buyers, and where couriers collect its orders."
         meta={
-          <span className="inline-flex items-center gap-1 rounded-sm bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">
+          <span className="inline-flex items-center gap-1 rounded-sm bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
             <BadgeCheck className="size-3.5" /> Official store
           </span>
         }

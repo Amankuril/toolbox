@@ -13,12 +13,12 @@ export function ListingHeader({ crumbs, title, description, eyebrow, children, s
       {crumbs && <Breadcrumbs items={crumbs} />}
       {eyebrow ? (
         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className="font-display text-xs font-semibold tracking-wider text-slate-500 uppercase">{eyebrow}</span>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
+          <span className="font-display text-xs font-semibold text-slate-500">{eyebrow}</span>
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
         </div>
       ) : (
         <div className="flex items-start justify-between gap-3">
-          <h1 className={cn('font-display font-bold text-slate-900', compact ? 'mt-1 text-2xl sm:text-3xl' : 'mt-1.5 text-2xl sm:text-3xl lg:text-4xl')}>
+          <h1 className={cn('font-display font-semibold text-slate-900', compact ? 'mt-1 text-2xl sm:text-3xl' : 'mt-1.5 text-2xl sm:text-3xl lg:text-4xl')}>
             {title}
           </h1>
           {action && <div className="mt-1.5 shrink-0">{action}</div>}

@@ -8,7 +8,7 @@ export function CardHeader({ title, description, action, className }) {
   return (
     <div className={cn('flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4', className)}>
       <div className="min-w-0">
-        <h2 className="text-[1.0625rem] font-bold text-slate-900">{title}</h2>
+        <h2 className="text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
         {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
       </div>
       {action}
@@ -32,7 +32,7 @@ export function EmptyState({ icon: Icon, title, description, action, className }
           <Icon className="size-6" strokeWidth={1.6} />
         </div>
       )}
-      <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
       {description && <p className="mt-1 max-w-sm text-sm text-slate-500">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>

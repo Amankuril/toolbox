@@ -104,11 +104,11 @@ export function HeroCarousel({ banners }) {
         {showText && (
           <div key={b._id} className="flex max-w-xl animate-[fade-in_400ms_ease-out] flex-col gap-4">
             {count > 1 && (
-              <span className="code text-xs tracking-widest text-white/60">
+              <span className="code text-xs text-white/60">
                 {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
               </span>
             )}
-            <h1 className="font-display text-[2.2rem] leading-[0.98] font-extrabold tracking-[-0.03em] [font-stretch:110%] drop-shadow-sm sm:text-[3.1rem] lg:text-[3.4rem]">
+            <h1 className="font-display text-[2.2rem] leading-[0.98] font-semibold tracking-[-0.03em] [font-stretch:110%] drop-shadow-sm sm:text-[3.1rem] lg:text-[3.4rem]">
               {b.title}
             </h1>
             {b.subtitle && <p className="max-w-md text-[1.0625rem] leading-relaxed text-white/85">{b.subtitle}</p>}
@@ -119,7 +119,7 @@ export function HeroCarousel({ banners }) {
             <div className="flex flex-wrap gap-3">
               <SmartLink
                 to={b.link || '/search'}
-                className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-5 font-bold text-accent-fg transition-[filter] hover:brightness-[0.96]"
+                className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-5 font-semibold text-accent-fg transition-[filter] hover:brightness-[0.96]"
               >
                 {b.ctaLabel || 'Shop now'} <ArrowRight className="size-4" />
               </SmartLink>
@@ -137,7 +137,7 @@ export function HeroCarousel({ banners }) {
             <div className="pointer-events-auto flex items-center gap-3 rounded-md bg-black/25 p-1 backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               <span className="flex gap-1.5" aria-hidden>
                 {banners.map((x, i) => (
-                  <span key={x._id} className={cn('h-1.5 rounded-full transition-all', i === index ? 'w-6 bg-accent' : 'w-1.5 bg-white/70')} />
+                  <span key={x._id} className={cn('h-1.5 rounded-full transition-colors', i === index ? 'w-6 bg-accent' : 'w-1.5 bg-white/70')} />
                 ))}
               </span>
               <button

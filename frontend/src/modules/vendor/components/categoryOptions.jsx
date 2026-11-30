@@ -21,7 +21,7 @@ export function useCategoryOptions({ maxLevel = MAX_CATEGORY_DEPTH - 1, excludeI
           label: c.name,
           description: c.path,
           depth: c.depth,
-          badge: c.status === 'pending' ? <span className="rounded bg-amber-50 px-1.5 text-[10px] font-semibold text-amber-700">Pending</span> : null,
+          badge: c.status === 'pending' ? <span className="rounded bg-amber-50 px-1.5 text-[11px] font-semibold text-amber-700">Pending</span> : null,
         })),
     [data, maxLevel, excludeId],
   )

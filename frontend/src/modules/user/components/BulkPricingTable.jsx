@@ -17,7 +17,7 @@ export function BulkPricingTable({ product, tiers, quantity, onPick, signedIn, i
   if (all.length && !tiers.length) {
     return (
       <div className="rounded-md border border-dashed border-slate-300 p-4">
-        <p className="flex items-center gap-2 font-display text-lg font-bold text-slate-900">
+        <p className="flex items-center gap-2 font-display text-lg font-semibold text-slate-900">
           <Building2 className="size-5 text-slate-500" /> Business pricing available
         </p>
         <p className="mt-1 text-sm text-slate-600">
@@ -36,7 +36,7 @@ export function BulkPricingTable({ product, tiers, quantity, onPick, signedIn, i
 
   return (
     <div>
-      <p className="mb-2 flex items-center gap-2 font-display text-lg font-bold text-slate-900">
+      <p className="mb-2 flex items-center gap-2 font-display text-lg font-semibold text-slate-900">
         <Layers className="size-5 text-accent-ink" /> Buy more, pay less
         {isBusiness && product.bulkPricing.businessOnly && <span className="text-sm font-medium text-slate-500">· business price</span>}
       </p>
@@ -70,7 +70,7 @@ export function BulkPricingTable({ product, tiers, quantity, onPick, signedIn, i
                       {rangeLabel(row, unit)}
                     </button>
                   </td>
-                  <td className={cn('tabular px-3 py-2.5 text-right', active ? 'font-bold text-slate-900' : 'text-slate-800')}>{formatINR(row.price)}</td>
+                  <td className={cn('tabular px-3 py-2.5 text-right', active ? 'font-semibold text-slate-900' : 'text-slate-800')}>{formatINR(row.price)}</td>
                   <td className="tabular px-3 py-2.5 text-right font-medium text-accent-ink">{row.savePercent ? `${row.savePercent}%` : <span className="text-slate-300">—</span>}</td>
                 </tr>
               )

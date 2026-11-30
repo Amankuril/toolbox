@@ -24,7 +24,7 @@ export function EnquiryCard({ product, variant, className }) {
           <BellRing className="size-[18px]" strokeWidth={2} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-bold text-slate-900">Out of stock: ask the seller</span>
+          <span className="block text-sm font-semibold text-slate-900">Out of stock: ask the seller</span>
           <span className="block text-xs text-slate-700">Leave your number and how many you need. The seller contacts you when it's available.</span>
         </span>
       </button>

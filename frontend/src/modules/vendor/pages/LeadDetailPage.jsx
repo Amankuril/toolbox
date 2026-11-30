@@ -253,7 +253,7 @@ function Stat({ label, value }) {
 
 function Row({ label, value, strong }) {
   return (
-    <div className={cn('flex justify-between gap-4', strong ? 'pt-1 text-base font-bold text-slate-900' : 'text-slate-600')}>
+    <div className={cn('flex justify-between gap-4', strong ? 'pt-1 text-base font-semibold text-slate-900' : 'text-slate-600')}>
       <dt>{label}</dt>
       <dd className="tabular">{value}</dd>
     </div>

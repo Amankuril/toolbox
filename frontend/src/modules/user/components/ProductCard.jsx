@@ -82,13 +82,13 @@ export function ProductCard({ product: p, compare = false, className }) {
           />
           {p.discountPercent >= 5 && <Sticker className="absolute top-2 left-2">Save {p.discountPercent}%</Sticker>}
           {p.type === 'part' && (
-            <span className="absolute bottom-2 left-2 rounded-sm bg-secondary px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-secondary-fg uppercase">
+            <span className="absolute bottom-2 left-2 rounded-sm bg-secondary px-1.5 py-0.5 text-[11px] font-semibold text-secondary-fg">
               Part
             </span>
           )}
         </div>
         <div className="flex flex-1 flex-col pt-3">
-          {p.brand && <p className="text-[11px] font-bold tracking-[0.08em] text-slate-600 uppercase">{p.brand}</p>}
+          {p.brand && <p className="text-[11px] font-semibold text-slate-600">{p.brand}</p>}
           <h3 className="mt-0.5 line-clamp-2 text-[15px] leading-snug font-medium text-slate-900 group-hover:underline group-hover:decoration-slate-300 group-hover:underline-offset-2">
             {p.name}
           </h3>
@@ -134,7 +134,7 @@ export function ProductRow({ product: p }) {
       </Link>
       <WishlistButton product={p} className="absolute top-5 left-[66px] size-8 sm:left-[90px]" />
       <div className="min-w-0">
-        {p.brand && <p className="text-[11px] font-semibold tracking-[0.08em] text-slate-500 uppercase">{p.brand}</p>}
+        {p.brand && <p className="text-[11px] font-semibold text-slate-500">{p.brand}</p>}
         <Link to={`/p/${p.slug}`} className="mt-0.5 block font-medium text-slate-900 hover:underline">
           {p.name}
         </Link>
@@ -154,7 +154,7 @@ export function ProductRow({ product: p }) {
       </div>
       <div className="col-span-2 flex items-end justify-between gap-3 sm:col-span-1 sm:flex-col sm:items-end sm:justify-start sm:text-right">
         <div>
-          <p className="font-display text-2xl leading-none font-bold text-slate-900">
+          <p className="font-display text-2xl leading-none font-semibold text-slate-900">
             {p.hasVariants && <span className="mr-1 text-xs font-normal text-slate-500">From</span>}
             {formatINR(p.price)}
           </p>
@@ -217,7 +217,7 @@ export function SectionHeading({ title, subtitle, action, className }) {
   return (
     <div className={cn('mb-5 flex items-end justify-between gap-4 border-b-2 border-slate-900 pb-3', className)}>
       <div className="min-w-0">
-        <h2 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-slate-900">{title}</h2>
+        <h2 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-slate-900">{title}</h2>
         {subtitle && <p className="mt-0.5 text-sm text-slate-600">{subtitle}</p>}
       </div>
       {action}

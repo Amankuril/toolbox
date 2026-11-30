@@ -182,16 +182,15 @@
   /* Display numerals for prices and totals. */
   .price {
     font-family: var(--tb-font-display);
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
-  /* Small numbered / uppercase section label, like a spec-sheet heading. */
+  /* Small mono section label, like a spec-sheet heading. Sentence case, no tracking. */
   .eyebrow {
     font-family: var(--tb-font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--color-slate-500);
   }
 }

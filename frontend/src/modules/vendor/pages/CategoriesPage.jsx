@@ -115,7 +115,7 @@ export default function VendorCategoriesPage() {
                 .filter((top) => top.children?.length)
                 .map((top) => (
                   <section key={top._id}>
-                    <h3 className="px-2 pt-1 text-xs font-bold tracking-wide text-slate-500 uppercase">{top.name}</h3>
+                    <h3 className="px-2 pt-1 text-xs font-semibold text-slate-500">{top.name}</h3>
                     <ul>
                       {top.children.map((node) => (
                         <TreeNode

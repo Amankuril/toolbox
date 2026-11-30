@@ -354,7 +354,7 @@ function SheetBody({ filters, queryKey, load, save, onSaved, onClose, showVendor
       <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 px-4 py-3">
         <SheetIcon className="size-5 text-primary" />
         <div className="min-w-0 flex-1">
-          <RDialog.Title className="font-display text-lg font-bold text-slate-900">Bulk edit products</RDialog.Title>
+          <RDialog.Title className="font-display text-lg font-semibold text-slate-900">Bulk edit products</RDialog.Title>
           <RDialog.Description className="text-xs text-slate-500">
             Type over any cell, or paste a block from Excel. Enter and the arrow keys move between cells; Esc undoes a cell.
             {reviewNote ? ` ${reviewNote}` : ''}

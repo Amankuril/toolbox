@@ -43,7 +43,7 @@ export default function VendorRegisterPage() {
         <div className="mb-6 grid size-11 place-items-center rounded-lg bg-primary-soft text-primary">
           <Store className="size-5" />
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">Create your seller account</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">Create your seller account</h1>
         <p className="mt-1 text-sm text-slate-500">
           {formatPhone(state.phone)} is verified. Tell us who you are — you&apos;ll add business and bank details next.
         </p>

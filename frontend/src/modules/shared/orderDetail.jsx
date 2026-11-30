@@ -94,7 +94,7 @@ export function OrderProgress({ order: o, items = o.items }) {
       <div className="mb-6 flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-red-900">
         <X className="size-5 shrink-0" />
         <div>
-          <p className="font-bold">Cancelled</p>
+          <p className="font-semibold">Cancelled</p>
           <p className="text-sm">{o.cancelReason || 'Every item on this order was cancelled.'}</p>
         </div>
       </div>
@@ -113,7 +113,7 @@ export function OrderProgress({ order: o, items = o.items }) {
               {i > 0 && <span className={cn('absolute top-4 right-1/2 left-[-50%] z-0 h-0.5', i <= current ? 'bg-primary' : 'bg-slate-200')} aria-hidden />}
               <span
                 className={cn(
-                  'relative z-10 grid size-8 place-items-center rounded-full border-2 text-xs font-bold',
+                  'relative z-10 grid size-8 place-items-center rounded-full border-2 text-xs font-semibold',
                   done ? 'border-primary bg-primary text-primary-fg' : 'border-slate-300 bg-white text-slate-400',
                   i === current + 1 && 'border-slate-900 text-slate-900',
                 )}
@@ -140,7 +140,7 @@ export function OrderFacts({ order: o, total, label = 'Order total' }) {
       icon: Package,
       label: 'Items',
       value: (
-        <span className="text-base font-bold">
+        <span className="text-base font-semibold">
           {formatNumber(o.items.filter((i) => i.status !== 'cancelled').length)} active
           {o.items.some((i) => i.status === 'cancelled') && (
             <span className="ml-1 text-sm font-medium text-slate-500">· {o.items.filter((i) => i.status === 'cancelled').length} cancelled</span>
@@ -152,14 +152,14 @@ export function OrderFacts({ order: o, total, label = 'Order total' }) {
       icon: Store,
       label: 'Payment',
       value: (
-        <span className="flex flex-wrap items-center gap-2 text-base font-bold">
+        <span className="flex flex-wrap items-center gap-2 text-base font-semibold">
           {{ cod: 'Cash on delivery', partial: 'Part payment', offline: 'Paid offline', wallet: 'Wallet' }[o.payment.method] ?? 'Prepaid'}
         </span>
       ),
     },
     o.pickups?.length && new Set(o.items.map((i) => String(i.vendor))).size === o.pickups.length
-      ? { icon: MapPin, label: 'Self pickup', value: <span className="text-base font-bold">{o.pickups.map((p) => p.city).join(', ')}</span> }
-      : { icon: MapPin, label: 'Deliver to', value: <span className="text-base font-bold">{a ? `${a.city}, ${a.pincode}` : '—'}</span> },
+      ? { icon: MapPin, label: 'Self pickup', value: <span className="text-base font-semibold">{o.pickups.map((p) => p.city).join(', ')}</span> }
+      : { icon: MapPin, label: 'Deliver to', value: <span className="text-base font-semibold">{a ? `${a.city}, ${a.pincode}` : '—'}</span> },
   ]
   return (
     <div className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 lg:grid-cols-4">
@@ -190,7 +190,7 @@ export function SellerItems({ title, subtitle, contactPhone, items, children, fo
             <Store className="size-5" strokeWidth={1.8} />
           </span>
           <div className="min-w-0">
-            <h2 className="truncate text-[1.0625rem] font-bold text-slate-900">{title}</h2>
+            <h2 className="truncate text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
             {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
           </div>
         </div>
@@ -245,9 +245,9 @@ export function CustomerCard({ user, billing }) {
       <CardHeader title="Customer" />
       <CardBody className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-sm font-bold text-primary">{initials}</span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-sm font-semibold text-primary">{initials}</span>
           <div className="min-w-0">
-            <p className="truncate font-bold text-slate-900">{user.name}</p>
+            <p className="truncate font-semibold text-slate-900">{user.name}</p>
             {billing?.businessName && <p className="truncate text-sm text-slate-600">{billing.businessName}</p>}
           </div>
         </div>
@@ -289,7 +289,7 @@ export function PickupCard({ pickups, sellers }) {
         {pickups.map((p) => (
           <address key={`${p.vendor}:${p.pointId}`} className="text-sm leading-relaxed text-slate-800 not-italic">
             {sellers?.[String(p.vendor)] && <span className="block text-xs text-slate-500">{sellers[String(p.vendor)]}</span>}
-            <span className="font-bold text-slate-900">{p.name}</span>
+            <span className="font-semibold text-slate-900">{p.name}</span>
             <br />
             {[p.line1, p.line2, p.landmark].filter(Boolean).join(', ')}
             <br />
@@ -326,7 +326,7 @@ export function ShipToCard({ address: a, billing, showGstin = false }) {
       />
       <CardBody className="flex flex-col gap-3">
         <address className="text-sm leading-relaxed text-slate-800 not-italic">
-          <span className="font-bold text-slate-900">{a.name}</span>
+          <span className="font-semibold text-slate-900">{a.name}</span>
           <br />
           {[a.line1, a.line2].filter(Boolean).join(', ')}
           {a.landmark && (
@@ -358,7 +358,7 @@ export function NoteCard({ note }) {
     <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3.5 text-amber-950">
       <MessageSquareQuote className="mt-0.5 size-5 shrink-0" strokeWidth={1.8} />
       <div>
-        <p className="text-xs font-bold tracking-wide uppercase">Customer note</p>
+        <p className="text-xs font-semibold">Customer note</p>
         <p className="mt-0.5 text-sm whitespace-pre-line">{note}</p>
       </div>
     </div>

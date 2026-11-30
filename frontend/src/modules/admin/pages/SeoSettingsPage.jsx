@@ -127,7 +127,7 @@ function SeoForm({ settings }) {
                   </Field>
                 </div>
                 <div className="self-start rounded-lg bg-slate-50 p-4">
-                  <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">WhatsApp preview</p>
+                  <p className="mb-2 text-xs font-semibold text-slate-500">WhatsApp preview</p>
                   <SharePreview
                     url={origin}
                     title={home.ogTitle || fillTemplate(home.title, { site })}
@@ -163,7 +163,7 @@ function TemplateCard({ kind, value, onChange, site }) {
           </Field>
         </div>
         <div className="self-start rounded-lg bg-slate-50 p-4">
-          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Example: Google preview</p>
+          <p className="mb-2 text-xs font-semibold text-slate-500">Example: Google preview</p>
           <GooglePreview url={window.location.origin} title={fillTemplate(value.title, vars)} description={fillTemplate(value.description, vars)} />
           <div className="mt-3 space-y-1">
             <LengthHint text={fillTemplate(value.title, vars)} limits={SEO_LIMITS.title} />

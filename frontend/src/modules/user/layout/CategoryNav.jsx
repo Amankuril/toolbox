@@ -42,7 +42,7 @@ export function CategoryBar() {
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           onMouseEnter={openSoon}
-          className={cn('-ml-3 flex items-center gap-2 px-3 text-sm font-bold', open ? 'bg-white text-slate-900' : 'hover:bg-white/10')}
+          className={cn('-ml-3 flex items-center gap-2 px-3 text-sm font-semibold', open ? 'bg-white text-slate-900' : 'hover:bg-white/10')}
         >
           <MenuIcon className="size-4" /> All departments <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
         </button>
@@ -97,7 +97,7 @@ export function CategoryBar() {
             {current && (
               <div className="max-h-[70vh] overflow-y-auto px-8 py-6">
                 <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-slate-200 pb-3">
-                  <h3 className="font-display text-2xl font-bold">{current.name}</h3>
+                  <h3 className="font-display text-2xl font-semibold">{current.name}</h3>
                   <Link
                     to={`/c/${current.slug}`}
                     className="text-sm font-semibold underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900"

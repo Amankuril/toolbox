@@ -104,7 +104,7 @@ export default function CartPage() {
             <div role="alert" className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-5 py-4 text-amber-950">
               <AlertTriangle className="mt-0.5 size-5 shrink-0" />
               <div className="text-sm">
-                <p className="font-bold">{issues === 1 ? '1 item needs' : `${issues} items need`} your attention</p>
+                <p className="font-semibold">{issues === 1 ? '1 item needs' : `${issues} items need`} your attention</p>
                 <p className="mt-0.5">Fix or remove the highlighted {issues === 1 ? 'line' : 'lines'} to continue to checkout.</p>
               </div>
             </div>
@@ -194,7 +194,7 @@ function CartLine({ line, cart }) {
       </Link>
 
       <div className="min-w-0">
-        {p?.brand && <p className="text-[11px] font-bold tracking-[0.08em] text-slate-500 uppercase">{p.brand}</p>}
+        {p?.brand && <p className="text-[11px] font-semibold text-slate-500">{p.brand}</p>}
         <Link to={href} className="line-clamp-2 leading-snug font-semibold text-slate-900 hover:underline">
           {p?.name ?? 'Unavailable product'}
         </Link>
@@ -305,7 +305,7 @@ function SavedForLater({ inCart }) {
   return (
     <section className="mt-14">
       <div className="mb-4 flex items-end justify-between gap-3 border-b border-slate-900 pb-3">
-        <h2 className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight text-slate-900">
+        <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-slate-900">
           <Heart className="size-5" strokeWidth={2} /> Saved for later
         </h2>
         <Link to="/wishlist" className="text-sm font-semibold text-primary hover:underline">
@@ -330,7 +330,7 @@ function EmptyCart({ siteName }) {
         <span className="grid size-16 place-items-center rounded-full bg-slate-100 text-slate-600">
           <ShoppingCart className="size-7" strokeWidth={1.6} />
         </span>
-        <h1 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-slate-900">Your cart is empty</h1>
+        <h1 className="mt-5 font-display text-2xl font-semibold tracking-tight text-slate-900">Your cart is empty</h1>
         <p className="mt-1.5 max-w-sm text-sm text-slate-600">Browse tools, machinery and spare parts. Bulk prices kick in automatically as you add more.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild variant="accent" size="lg">

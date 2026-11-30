@@ -308,7 +308,7 @@ export function OrderItemRow({ item, actions, showVendor = false }) {
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
               {item.variant?.title && <span className="rounded-sm bg-slate-900 px-1.5 py-0.5 font-semibold text-white">{item.variant.title}</span>}
               {item.pricing?.source === 'bulk' && (
-                <span className="rounded-sm bg-accent px-1.5 py-0.5 font-bold text-accent-fg">Bulk price · {item.pricing.tierMinQty}+</span>
+                <span className="rounded-sm bg-accent px-1.5 py-0.5 font-semibold text-accent-fg">Bulk price · {item.pricing.tierMinQty}+</span>
               )}
               {item.pricing?.source === 'quote' && <span className="rounded-sm bg-sky-100 px-1.5 py-0.5 font-semibold text-sky-800">Quoted price</span>}
               {item.refunded && <span className="rounded-sm bg-emerald-100 px-1.5 py-0.5 font-semibold text-emerald-800">Refunded</span>}

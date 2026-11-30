@@ -127,7 +127,7 @@ function PageEditor({ page }) {
             <Textarea rows={22} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className="font-mono text-sm" aria-label="Page content" />
           ) : (
             <div className="min-h-96 rounded-md border border-slate-200 p-5">
-              <h1 className="mb-4 font-display text-2xl font-extrabold text-slate-900">{form.title}</h1>
+              <h1 className="mb-4 font-display text-2xl font-semibold text-slate-900">{form.title}</h1>
               <RichText text={form.content} />
             </div>
           )}

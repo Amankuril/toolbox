@@ -59,7 +59,7 @@ export function DataTable({ columns, rows, loading, empty, onRowClick, rowKey = 
               </th>
             )}
             {columns.map((c) => (
-              <th key={c.key} scope="col" className={cn('px-4 py-3 text-[0.7rem] font-semibold tracking-[0.07em] text-slate-600 uppercase', c.className)}>
+              <th key={c.key} scope="col" className={cn('px-4 py-3 text-[0.7rem] font-semibold text-slate-600', c.className)}>
                 {c.header}
               </th>
             ))}

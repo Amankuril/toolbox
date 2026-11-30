@@ -32,7 +32,7 @@ export function BulkPricingCard({ control, register, errors, unit = 'piece' }) {
       />
       <CardBody className="flex flex-col gap-5">
         <div className="overflow-hidden rounded-lg border border-slate-200">
-          <div className="grid grid-cols-[1fr_1fr_64px_40px] gap-3 bg-slate-50 px-3 py-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <div className="grid grid-cols-[1fr_1fr_64px_40px] gap-3 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">
             <span>Buy at least</span>
             <span>Price per {unit}</span>
             <span className="text-right">Saving</span>

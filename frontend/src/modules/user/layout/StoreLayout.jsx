@@ -85,7 +85,7 @@ function WishlistLink() {
     >
       <Heart className="size-6 text-slate-800" strokeWidth={1.75} />
       {count > 0 && (
-        <span className="tabular absolute top-0.5 right-0.5 min-w-5 rounded-full bg-secondary px-1 text-center text-[11px] leading-5 font-bold text-secondary-fg ring-2 ring-white">
+        <span className="tabular absolute top-0.5 right-0.5 min-w-5 rounded-full bg-secondary px-1 text-center text-[11px] leading-5 font-semibold text-secondary-fg ring-2 ring-white">
           {count > 99 ? '99+' : count}
         </span>
       )}
@@ -104,7 +104,7 @@ function CartButton() {
       <span className="relative">
         <ShoppingCart className="size-6 text-slate-800" strokeWidth={1.75} />
         {count > 0 && (
-          <span className="tabular absolute -top-2 -right-2 min-w-5 rounded-full bg-accent px-1 text-center text-[11px] leading-5 font-bold text-accent-fg ring-2 ring-white">
+          <span className="tabular absolute -top-2 -right-2 min-w-5 rounded-full bg-accent px-1 text-center text-[11px] leading-5 font-semibold text-accent-fg ring-2 ring-white">
             {count > 99 ? '99+' : count}
           </span>
         )}
@@ -126,7 +126,7 @@ function Footer() {
   const payWith = [payments?.razorpayEnabled && 'UPI, cards & net banking', payments?.emiEnabled && 'EMI', payments?.codEnabled && 'Cash on delivery'].filter(Boolean)
 
   const col = 'flex flex-col gap-2.5 text-sm text-secondary-fg/70'
-  const head = 'code mb-4 text-xs tracking-[0.12em] text-accent uppercase'
+  const head = 'code mb-4 text-xs text-accent'
   return (
     <footer className="mt-20 bg-secondary text-secondary-fg">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
@@ -137,7 +137,7 @@ function Footer() {
             <div className="mt-6 text-sm">
               <p className="text-secondary-fg/50">Customer support</p>
               {supportPhone && (
-                <a href={`tel:${supportPhone.replace(/\s/g, '')}`} className="mt-1 block font-display text-xl font-bold hover:underline">
+                <a href={`tel:${supportPhone.replace(/\s/g, '')}`} className="mt-1 block font-display text-xl font-semibold hover:underline">
                   {supportPhone}
                 </a>
               )}

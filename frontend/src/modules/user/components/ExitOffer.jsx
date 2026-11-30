@@ -101,10 +101,10 @@ export function ExitOffer() {
           <div className="flex items-center gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-primary/5 p-3">
             <TicketPercent className="size-6 shrink-0 text-primary" />
             <div className="min-w-0 flex-1">
-              <p className="font-display text-lg font-extrabold text-slate-900">{couponOffer(c)}</p>
+              <p className="font-display text-lg font-semibold text-slate-900">{couponOffer(c)}</p>
               <p className="text-xs text-slate-600">{couponConditions(c)}</p>
             </div>
-            <button type="button" onClick={copy} className="flex items-center gap-1.5 rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-sm font-bold" aria-label={`Copy code ${c.code}`}>
+            <button type="button" onClick={copy} className="flex items-center gap-1.5 rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-sm font-semibold" aria-label={`Copy code ${c.code}`}>
               {c.code} <Copy className="size-3.5 text-slate-400" />
             </button>
           </div>

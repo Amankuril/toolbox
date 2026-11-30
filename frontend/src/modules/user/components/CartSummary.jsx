@@ -13,7 +13,7 @@ export function CartSummary({ summary, coupon, children, before, title = 'Order 
 
   return (
     <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-      <h2 className="border-b border-slate-100 px-5 py-4 text-[1.0625rem] font-bold text-slate-900">{title}</h2>
+      <h2 className="border-b border-slate-100 px-5 py-4 text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
       {before}
       <div className="px-5 py-4">
         <dl className="flex flex-col gap-2.5 text-sm">
@@ -47,7 +47,7 @@ export function CartSummary({ summary, coupon, children, before, title = 'Order 
           </div>
           <div className="mt-2 flex items-baseline justify-between border-t border-dashed border-slate-300 pt-3">
             <dt>
-              <span className="block font-bold text-slate-900">Total</span>
+              <span className="block font-semibold text-slate-900">Total</span>
               <span className="text-xs text-slate-500">{summary.tax ? `Includes ${formatINR(summary.tax)} GST` : 'Inclusive of GST'}</span>
             </dt>
             <dd className="price text-[2rem] leading-none text-slate-900">{formatINR(summary.total)}</dd>

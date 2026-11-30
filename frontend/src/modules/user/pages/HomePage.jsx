@@ -36,7 +36,7 @@ function PartsFinder() {
     >
       <div className="min-w-0">
         <p className="eyebrow">Spare parts finder</p>
-        <h2 className="mt-1 text-xl leading-tight font-extrabold text-slate-900">Find parts that fit your machine</h2>
+        <h2 className="mt-1 text-xl leading-tight font-semibold text-slate-900">Find parts that fit your machine</h2>
         <p className="mt-1 text-sm text-slate-600">Enter the model number on the machine’s rating plate.</p>
       </div>
       <form
@@ -72,10 +72,10 @@ function BulkCallout() {
     <Link to="/search?bulk=true" className="group flex flex-col justify-between gap-3 rounded-md bg-accent p-5 text-accent-fg">
       <span className="flex items-center gap-2">
         <Layers className="size-5 shrink-0" strokeWidth={1.9} />
-        <span className="text-xl leading-tight font-extrabold">Buying in bulk?</span>
+        <span className="text-xl leading-tight font-semibold">Buying in bulk?</span>
       </span>
       <span className="text-sm">Price breaks apply automatically in your cart. For larger orders, ask the seller for a quote.</span>
-      <span className="inline-flex items-center gap-1 text-sm font-bold group-hover:underline">
+      <span className="inline-flex items-center gap-1 text-sm font-semibold group-hover:underline">
         Shop bulk deals <ArrowRight className="size-4" />
       </span>
     </Link>
@@ -95,8 +95,8 @@ function FallbackHero({ siteName, tagline, tree }) {
       )}
       <div className="flex min-h-[340px] flex-col justify-between gap-8 p-7 sm:min-h-[380px] sm:p-10 lg:h-[400px] lg:p-11">
         <div className="flex max-w-xl flex-col gap-4">
-          <span className="code text-xs tracking-widest text-accent uppercase">{siteName}</span>
-          <h1 className="font-display text-[2.2rem] leading-[0.98] font-extrabold tracking-[-0.03em] [font-stretch:110%] sm:text-[3.1rem] lg:text-[3.4rem]">
+          <span className="code text-xs text-accent">{siteName}</span>
+          <h1 className="font-display text-[2.2rem] leading-[0.98] font-semibold tracking-[-0.03em] [font-stretch:110%] sm:text-[3.1rem] lg:text-[3.4rem]">
             Tools, machinery and spare parts from reviewed sellers.
           </h1>
           {tagline && <p className="max-w-md text-[1.0625rem] leading-relaxed text-secondary-fg/75">{tagline}</p>}
@@ -104,7 +104,7 @@ function FallbackHero({ siteName, tagline, tree }) {
         <div className="flex flex-wrap gap-3">
           <Link
             to={tree[0] ? `/c/${tree[0].slug}` : '/search'}
-            className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-5 font-bold text-accent-fg hover:brightness-[0.96]"
+            className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-5 font-semibold text-accent-fg hover:brightness-[0.96]"
           >
             {tree[0] ? `Shop ${tree[0].name}` : 'Shop all products'} <ArrowRight className="size-4" />
           </Link>
@@ -127,7 +127,7 @@ function Brands({ title, brands }) {
           <Link
             key={b.value}
             to={`/search?brand=${encodeURIComponent(b.value)}`}
-            className="flex h-20 items-center justify-center bg-white px-3 text-center font-display text-xl font-bold tracking-wide text-slate-400 uppercase transition-colors hover:text-slate-900"
+            className="flex h-20 items-center justify-center bg-white px-3 text-center font-display text-xl font-semibold text-slate-400 transition-colors hover:text-slate-900"
           >
             {b.value}
           </Link>
@@ -175,7 +175,7 @@ function HowItWorks() {
         {HOW_IT_WORKS.map((item, i) => (
           <div key={item.title} className={`py-8 lg:px-6 ${i > 0 ? 'lg:border-l lg:border-slate-200' : 'lg:pl-0'}`}>
             <p className="font-display text-sm font-semibold text-slate-400 tabular">0{i + 1}</p>
-            <h3 className="mt-1 font-display text-xl font-bold text-slate-900">{item.title}</h3>
+            <h3 className="mt-1 font-display text-xl font-semibold text-slate-900">{item.title}</h3>
             <p className="mt-1 text-sm text-slate-600">{item.text}</p>
           </div>
         ))}
@@ -189,7 +189,7 @@ function SellCta({ siteName }) {
     <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
       <div className="grid items-center gap-6 rounded-md border-2 border-slate-900 p-8 md:grid-cols-[1fr_auto]">
         <div>
-          <h2 className="font-display text-3xl leading-tight font-bold text-slate-900">Sell on {siteName}</h2>
+          <h2 className="font-display text-3xl leading-tight font-semibold text-slate-900">Sell on {siteName}</h2>
           <p className="mt-2 max-w-2xl text-slate-600">
             Dealers, distributors and manufacturers: list tools, machinery and spare parts, set bulk prices, answer quote requests and manage orders from one dashboard.
           </p>

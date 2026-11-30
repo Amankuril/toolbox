@@ -133,7 +133,7 @@ export function SearchBox({ className, autoFocus, compact = false }) {
           </button>
         )}
         {imageSearch && <ImageSearchButton />}
-        <button type="submit" className="flex shrink-0 items-center gap-2 bg-accent px-4 text-sm font-bold text-accent-fg hover:brightness-[0.96] lg:px-5">
+        <button type="submit" className="flex shrink-0 items-center gap-2 bg-accent px-4 text-sm font-semibold text-accent-fg hover:brightness-[0.96] lg:px-5">
           <Search className="size-[18px]" />
           <span className="hidden lg:inline">Search</span>
         </button>

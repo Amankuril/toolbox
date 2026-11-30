@@ -209,7 +209,7 @@ export function Reviews({ product }) {
                       Verified purchase{r.purchasedAt ? ` · ${monthYear(r.purchasedAt)}` : ''}
                     </span>
                   </div>
-                  {r.title && <p className="font-bold text-slate-900">{r.title}</p>}
+                  {r.title && <p className="font-semibold text-slate-900">{r.title}</p>}
                   {r.body && <p className="text-[0.9375rem] leading-relaxed whitespace-pre-line text-slate-700">{r.body}</p>}
                   {r.images?.length > 0 && (
                     <ul className="flex flex-wrap gap-2 pt-1">

@@ -284,7 +284,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
         <div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm">
             {p.brand && (
-              <Link to={`/search?brand=${encodeURIComponent(p.brand)}`} className="font-semibold tracking-[0.08em] text-slate-900 uppercase hover:underline">
+              <Link to={`/search?brand=${encodeURIComponent(p.brand)}`} className="font-semibold text-slate-900 hover:underline">
                 {p.brand}
               </Link>
             )}
@@ -294,7 +294,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
               <span className="rounded-sm bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800 capitalize">{p.condition}</span>
             )}
           </div>
-          <h1 className="mt-1.5 text-2xl leading-[1.12] font-extrabold tracking-tight text-slate-900 sm:text-[2rem]">{p.name}</h1>
+          <h1 className="mt-1.5 text-2xl leading-[1.12] font-semibold tracking-tight text-slate-900 sm:text-[2rem]">{p.name}</h1>
           <p className="code mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600">
             {p.modelNumber && <span>MODEL {p.modelNumber}</span>}
             {p.sku && !p.hasVariants && <span>SKU {p.sku}</span>}
@@ -367,7 +367,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
                 <QuantityStepper value={qty} onChange={setQty} min={min} max={max} />
                 <div className="min-w-0 flex-1 text-xs sm:text-sm">
                   <p className="text-slate-500">Total for {formatNumber(qty)}</p>
-                  <p className="tabular font-display text-xl sm:text-2xl leading-tight font-bold text-slate-900">{formatINR(total)}</p>
+                  <p className="tabular font-display text-xl sm:text-2xl leading-tight font-semibold text-slate-900">{formatINR(total)}</p>
                 </div>
               </div>
               {nextReachable && (
@@ -421,7 +421,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
                 <FileText className="size-[18px]" strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-slate-900">
+                <span className="block text-sm font-semibold text-slate-900">
                   Need {formatNumber(p.quotes.threshold)}+ {unitPlural(p.inventory.unit, 2)}?
                 </span>
                 <span className="block text-xs text-slate-700">Request a quote and the seller replies with a price for your quantity.</span>
@@ -440,7 +440,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
                 <MessageCircle className="size-[18px]" strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-slate-900">Chat on WhatsApp</span>
+                <span className="block text-sm font-semibold text-slate-900">Chat on WhatsApp</span>
                 <span className="block text-xs text-slate-700">Ask the seller about this product, delivery or a bulk order.</span>
               </span>
               <ChevronRight className="size-5 shrink-0 text-emerald-600" />
@@ -478,7 +478,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
                 <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
                   {p.vendor.store.name}
                   {p.vendor.official ? (
-                    <span className="inline-flex items-center gap-1 rounded-sm bg-primary px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-primary-fg uppercase">
+                    <span className="inline-flex items-center gap-1 rounded-sm bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-fg">
                       <BadgeCheck className="size-3" /> Official
                     </span>
                   ) : (
@@ -510,7 +510,7 @@ function ProductView({ data: { product: p, breadcrumbs, spareParts, related, fro
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="-mb-px inline-block border-b-2 border-transparent py-2.5 font-display text-sm font-semibold tracking-wide text-slate-600 uppercase hover:border-slate-900 hover:text-slate-900"
+                  className="-mb-px inline-block border-b-2 border-transparent py-2.5 font-display text-sm font-semibold text-slate-600 hover:border-slate-900 hover:text-slate-900"
                 >
                   {label}
                 </a>

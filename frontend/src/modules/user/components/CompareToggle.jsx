@@ -41,7 +41,7 @@ export function CompareCard({ product, className }) {
           {added ? <Check className="size-[18px]" strokeWidth={2.5} /> : <GitCompareArrows className="size-[18px]" strokeWidth={2} />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-bold text-slate-900">
+          <span className="block text-sm font-semibold text-slate-900">
             {added ? `Added to compare (${items.length} of ${COMPARE_MAX})` : 'Compare with other products'}
           </span>
           <span className="block text-xs text-slate-700">
@@ -57,7 +57,7 @@ export function CompareCard({ product, className }) {
       {ready && (
         <Link
           to={compareHref(items.map((i) => i._id))}
-          className="flex shrink-0 items-center gap-1 border-l border-sky-200 px-4 text-sm font-bold text-sky-700 hover:bg-sky-100"
+          className="flex shrink-0 items-center gap-1 border-l border-sky-200 px-4 text-sm font-semibold text-sky-700 hover:bg-sky-100"
         >
           Compare now <ChevronRight className="size-4" />
         </Link>

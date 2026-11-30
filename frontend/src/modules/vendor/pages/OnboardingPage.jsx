@@ -80,7 +80,7 @@ export default function OnboardingPage() {
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-slate-900">Set up {vendor.store?.name}</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Set up {vendor.store?.name}</h1>
           <p className="mt-1 text-sm text-slate-500">
             Your progress is saved after every step. Once you submit, our team reviews your application; your seller panel opens as soon as it&apos;s
             approved.
@@ -463,7 +463,7 @@ function ReviewStep({ vendor, onEdit }) {
     onSuccess: (v) => {
       qc.setQueryData(vendorKeys.me, v)
       sessions.vendor.getState().setAccount(v)
-      toast.success(v.status === 'approved' ? 'Your store is approved — start listing products!' : 'Application submitted')
+      toast.success(v.status === 'approved' ? 'Your store is approved. You can start listing products' : 'Application submitted')
     },
     onError: (err) => toast.error(errorMessage(err)),
   })
@@ -527,7 +527,7 @@ function Submitted({ vendor }) {
         <div className="mb-5 grid size-14 place-items-center rounded-full bg-sky-50 text-sky-700">
           <Clock className="size-7" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">Your application is under review</h2>
+        <h2 className="text-xl font-semibold text-slate-900">Your application is under review</h2>
         <p className="mt-2 max-w-md text-sm text-slate-600">
           Thanks, {vendor.contactName.split(' ')[0]}! Our team is verifying your business, bank and document details. You&apos;ll be able to open your seller
           panel and list products as soon as your store is approved.

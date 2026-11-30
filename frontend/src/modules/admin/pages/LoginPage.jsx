@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
       <div className="hidden flex-col justify-between bg-secondary p-10 text-secondary-fg lg:flex">
         <Logo to="/admin/login" inverted suffix="Admin" />
         <div>
-          <p className="text-3xl leading-tight font-bold">Run the whole marketplace from one place.</p>
+          <p className="text-3xl leading-tight font-semibold">Run the whole marketplace from one place.</p>
           <p className="mt-3 max-w-md text-secondary-fg/70">
             Approve sellers, moderate the catalogue, track orders and control payments, storage and the look of every module.
           </p>
@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
           <div className="mb-6 grid size-11 place-items-center rounded-lg bg-primary-soft text-primary">
             <LockKeyhole className="size-5" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Admin sign in</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">Admin sign in</h1>
           <p className="mt-1 text-sm text-slate-500">Use the email and password issued to you.</p>
 
           <form onSubmit={handleSubmit((v) => login.mutate(v))} className="mt-8 flex flex-col gap-4" noValidate>

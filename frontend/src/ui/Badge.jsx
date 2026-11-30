@@ -35,7 +35,7 @@ export function Sticker({ tone = 'accent', className, children }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-sm px-2 py-0.5 font-display text-xs font-extrabold tracking-wide whitespace-nowrap uppercase',
+        'inline-flex items-center rounded-sm px-2 py-0.5 font-display text-xs font-semibold whitespace-nowrap',
         tone === 'accent' ? 'bg-accent text-accent-fg' : 'bg-slate-900 text-accent',
         className,
       )}

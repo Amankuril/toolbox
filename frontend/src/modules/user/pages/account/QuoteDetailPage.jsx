@@ -120,7 +120,7 @@ export default function MyQuoteDetailPage() {
         )}
 
         <section>
-          <h2 className="mb-3 font-display text-xl font-bold text-slate-900">History</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold text-slate-900">History</h2>
           <QuoteTimeline history={q.history} />
         </section>
         <Link to={`/p/${q.product.slug}`} className="text-sm font-semibold text-slate-900 underline underline-offset-2">

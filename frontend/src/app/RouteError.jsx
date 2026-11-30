@@ -16,7 +16,7 @@ export function RouteError() {
         <div className="mx-auto mb-5 grid size-14 place-items-center rounded-full bg-primary-soft text-primary">
           {notFound ? <Compass className="size-7" /> : <AlertTriangle className="size-7" />}
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-semibold text-slate-900">
           {notFound ? 'Page not found' : staleChunk ? 'A new version is available' : 'Something went wrong'}
         </h1>
         <p className="mt-2 text-slate-600">
@@ -42,7 +42,7 @@ export function NotFoundPage() {
     <div className="grid min-h-[60vh] place-items-center px-6">
       <div className="max-w-md text-center">
         <p className="text-sm font-semibold text-primary">404</p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-900">Page not found</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-slate-900">Page not found</h1>
         <p className="mt-2 text-slate-600">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
         <Button className="mt-6" asChild>
           <Link to="/">Back to home</Link>

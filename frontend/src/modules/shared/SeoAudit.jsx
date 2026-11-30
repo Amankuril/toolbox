@@ -272,7 +272,7 @@ function FixForm({ product, checks, client, onDone }) {
       </div>
       <aside className="space-y-4">
         <div className="rounded-lg bg-slate-50 p-3">
-          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Google preview</p>
+          <p className="mb-2 text-xs font-semibold text-slate-500">Google preview</p>
           <GooglePreview url={`${window.location.origin}/p/${product.slug}`} title={v.seoTitle || product.effective.title} description={v.seoDescription || v.shortDescription || s.seoDescription} />
         </div>
         {manual.length > 0 && (

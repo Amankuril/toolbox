@@ -130,7 +130,7 @@ export default function OrderDetailPage() {
                 g.vendor?.isPlatform ? (
                   <span className="flex flex-wrap items-center gap-2">
                     {g.vendor.store?.name}
-                    <span className="inline-flex items-center gap-1 rounded-sm bg-primary px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-primary-fg uppercase">
+                    <span className="inline-flex items-center gap-1 rounded-sm bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-fg">
                       <BadgeCheck className="size-3" /> Our store
                     </span>
                     {can('store') && (

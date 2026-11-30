@@ -54,14 +54,14 @@ function Section({ n, title, done, summary, action, children }) {
         <div className="flex min-w-0 items-center gap-3">
           <span
             className={cn(
-              'grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors',
+              'grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold transition-colors',
               done ? 'bg-primary text-primary-fg' : 'border-2 border-slate-900 text-slate-900',
             )}
           >
             {done ? <Check className="size-4" strokeWidth={3} /> : n}
           </span>
           <div className="min-w-0">
-            <h2 className="text-[1.0625rem] font-bold text-slate-900">{title}</h2>
+            <h2 className="text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
             {summary && <p className="truncate text-sm text-slate-600">{summary}</p>}
           </div>
         </div>
@@ -299,10 +299,10 @@ export default function CheckoutPage() {
                     <div key={a._id} className="relative">
                       <Tile selected={selected} onSelect={() => setAddressId(a._id)} className="h-full pr-12">
                         <span className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.08em] text-slate-600 uppercase">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600">
                             <Icon className="size-3.5" strokeWidth={2} /> {a.label || 'Address'}
                           </span>
-                          {a.isDefault && <span className="rounded-sm bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white uppercase">Default</span>}
+                          {a.isDefault && <span className="rounded-sm bg-slate-900 px-1.5 py-0.5 text-[11px] font-semibold text-white">Default</span>}
                         </span>
                         <span className="mt-1.5 block font-semibold text-slate-900">{a.name}</span>
                         <span className="mt-0.5 block text-sm leading-relaxed text-slate-600">
@@ -311,7 +311,7 @@ export default function CheckoutPage() {
                           {a.city}, {a.state} <span className="code">{a.pincode}</span>
                         </span>
                         <span className="mt-1.5 block text-xs text-slate-500">{formatPhone(a.phone)}</span>
-                        {selected && <span className="mt-2 block text-xs font-bold text-primary">Delivering here</span>}
+                        {selected && <span className="mt-2 block text-xs font-semibold text-primary">Delivering here</span>}
                       </Tile>
                       <button
                         type="button"
@@ -369,7 +369,7 @@ export default function CheckoutPage() {
                 <input type="checkbox" className="size-4 accent-[var(--tb-primary)]" checked={useWallet} onChange={(e) => setUseWallet(e.target.checked)} />
                 <Wallet className="size-5 text-primary" />
                 <span className="min-w-0 flex-1 text-sm">
-                  <span className="block font-bold text-slate-900">Use wallet balance</span>
+                  <span className="block font-semibold text-slate-900">Use wallet balance</span>
                   <span className="block text-slate-600">
                     {formatINR(walletBalance)} available
                     {useWallet && walletUse > 0 && ` · ${formatINR(walletUse)} used${payable ? `, ${formatINR(payable)} left to pay` : ''}`}
@@ -388,7 +388,7 @@ export default function CheckoutPage() {
                       <MethodIcon icon={CreditCard} selected={chosenMethod === 'razorpay'} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-slate-900">Pay online</span>
+                          <span className="font-semibold text-slate-900">Pay online</span>
                           <span className="price text-lg text-slate-900">{formatINR(payable)}</span>
                         </span>
                         <span className="mt-0.5 block text-sm text-slate-600">Instant confirmation. Refunds go straight back to your account.</span>
@@ -409,7 +409,7 @@ export default function CheckoutPage() {
                       <MethodIcon icon={CalendarClock} selected={chosenMethod === 'emi'} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-slate-900">Pay with EMI</span>
+                          <span className="font-semibold text-slate-900">Pay with EMI</span>
                           <span className="text-sm text-slate-700">
                             from <span className="price text-lg text-slate-900">{formatINR(emiFrom.monthly, { whole: true })}</span>/month
                           </span>
@@ -431,7 +431,7 @@ export default function CheckoutPage() {
                     <span className="flex items-start gap-3">
                       <MethodIcon icon={WalletCards} selected={chosenMethod === 'partial'} />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-bold text-slate-900">Pay {payments.partialAdvancePercent}% now, rest on delivery</span>
+                        <span className="block font-semibold text-slate-900">Pay {payments.partialAdvancePercent}% now, rest on delivery</span>
                         {partialBlock ? (
                           <span className="mt-0.5 block text-sm text-slate-600">{partialBlock}</span>
                         ) : (
@@ -468,7 +468,7 @@ export default function CheckoutPage() {
                       <MethodIcon icon={Banknote} selected={chosenMethod === 'cod'} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-slate-900">
+                          <span className="font-semibold text-slate-900">
                             {allPickup ? 'Pay at pickup' : pickups.length ? 'Cash on delivery / at pickup' : 'Cash on delivery'}
                           </span>
                           {codAllowed && <span className="price text-lg text-slate-900">{formatINR(payable)}</span>}
@@ -558,7 +558,7 @@ export default function CheckoutPage() {
                     <div key={g.key} className="border-b border-slate-100 px-5 py-3 last:border-b-0">
                       {g.seller && (
                         <p className="mb-2 flex items-center justify-between gap-2 text-xs">
-                          <span className="truncate font-bold text-slate-800">{g.seller.name}</span>
+                          <span className="truncate font-semibold text-slate-800">{g.seller.name}</span>
                           {pickupFor[g.key] && pickups.some(([v]) => v === g.key) ? (
                             <span className="shrink-0 font-semibold text-primary">Self pickup</span>
                           ) : (
@@ -571,7 +571,7 @@ export default function CheckoutPage() {
                           <li key={`${i.productId}:${i.variantId ?? ''}`} className="flex items-center gap-3 text-sm">
                             <span className="relative shrink-0">
                               <Thumb src={i.variant?.image?.url ?? i.product?.image?.url} className="size-12 rounded-md border border-slate-200" />
-                              <span className="tabular absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-secondary px-1 text-center text-[10px] leading-5 font-bold text-secondary-fg ring-2 ring-white">
+                              <span className="tabular absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-secondary px-1 text-center text-[11px] leading-5 font-semibold text-secondary-fg ring-2 ring-white">
                                 {i.quantity > 999 ? '999+' : i.quantity}
                               </span>
                             </span>

@@ -45,10 +45,10 @@ export default function StorePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Thumb src={store.store.logo?.url} alt={store.store.name} className="size-16 shrink-0 rounded-lg border border-slate-200" />
             <div className="min-w-0 flex-1">
-              <h1 className="flex flex-wrap items-center gap-3 font-display text-4xl font-bold text-slate-900">
+              <h1 className="flex flex-wrap items-center gap-3 font-display text-4xl font-semibold text-slate-900">
                 {store.store.name}
                 {store.official ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-fg">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-fg">
                     <BadgeCheck className="size-3.5" /> Official store
                   </span>
                 ) : (
@@ -75,7 +75,7 @@ export default function StorePage() {
       <ProductListing
         key={slug}
         base={{ vendor: slug }}
-        heading={<h2 className="font-display text-2xl font-bold text-slate-900">All products from this seller</h2>}
+        heading={<h2 className="font-display text-2xl font-semibold text-slate-900">All products from this seller</h2>}
       />
     </div>
   )

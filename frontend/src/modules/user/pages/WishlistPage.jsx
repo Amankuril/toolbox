@@ -21,7 +21,7 @@ export default function WishlistPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <p className="eyebrow">Saved for later</p>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-900">Wishlist</h1>
+          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-slate-900">Wishlist</h1>
         </div>
         {!loading && rows.length > 0 && (
           <p className="text-sm text-slate-600">

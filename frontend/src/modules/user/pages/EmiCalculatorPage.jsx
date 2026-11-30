@@ -11,7 +11,7 @@ export default function EmiCalculatorPage() {
       <title>{`EMI calculator | ${siteName}`}</title>
       <meta name="description" content={`Work out your monthly EMI for tools and machinery on ${siteName}. Card and cardless EMI at checkout.`} />
       <p className="eyebrow">Pay in instalments</p>
-      <h1 className="mt-1 mb-6 font-display text-3xl font-extrabold tracking-tight text-slate-900">EMI calculator</h1>
+      <h1 className="mt-1 mb-6 font-display text-3xl font-semibold tracking-tight text-slate-900">EMI calculator</h1>
       <Card>
         <CardBody>
           {settings?.payments?.emiEnabled ? (

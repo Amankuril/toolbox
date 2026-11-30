@@ -44,7 +44,7 @@ export default function AccountLayout() {
             >
               <n.icon className="size-4" /> {n.label}
               {n.badge === 'coupons' && unseen?.count > 0 && (
-                <span className="ml-auto rounded-full bg-accent px-1.5 text-xs font-bold text-accent-fg">{unseen.count}</span>
+                <span className="ml-auto rounded-full bg-accent px-1.5 text-xs font-semibold text-accent-fg">{unseen.count}</span>
               )}
             </NavLink>
           ))}

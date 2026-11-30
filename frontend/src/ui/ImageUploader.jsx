@@ -86,7 +86,7 @@ export function ImageUploader({
           >
             <img src={img.url} alt={img.alt ?? ''} className="pointer-events-none size-full object-contain" loading="lazy" />
             {cover && i === 0 && max > 1 && (
-              <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+              <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">
                 <Star className="size-3" /> Cover
               </span>
             )}

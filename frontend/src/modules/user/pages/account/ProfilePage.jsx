@@ -57,7 +57,7 @@ export default function ProfilePage() {
   return (
     <>
       <title>Profile</title>
-      <h1 className="mb-5 text-2xl font-bold text-slate-900">Profile</h1>
+      <h1 className="mb-5 text-2xl font-semibold text-slate-900">Profile</h1>
       <Card className="max-w-2xl p-5 sm:p-6">
         <form onSubmit={form.handleSubmit((v) => save.mutate(v))} className="grid gap-5 sm:grid-cols-2" noValidate>
           <Field label="Mobile number" hint="Used to sign in" className="sm:col-span-2">

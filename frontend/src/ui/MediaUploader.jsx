@@ -141,14 +141,14 @@ export function MediaUploader({ audience, uploadPath = '/media', folder = 'produ
               </>
             )}
             <span className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1">
-              <span className="tabular grid h-5 min-w-5 place-items-center rounded bg-white/90 px-1 text-[10px] font-bold text-slate-800 shadow">{i + 1}</span>
+              <span className="tabular grid h-5 min-w-5 place-items-center rounded bg-white/90 px-1 text-[11px] font-semibold text-slate-800 shadow">{i + 1}</span>
               {i === coverIndex ? (
-                <span className="inline-flex items-center gap-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                <span className="inline-flex items-center gap-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">
                   <Star className="size-3" /> Cover
                 </span>
               ) : (
                 m.kind === 'video' && (
-                  <span className="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">{SOURCE_LABEL[m.item.source] ?? 'Video'}</span>
+                  <span className="rounded bg-slate-900/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">{SOURCE_LABEL[m.item.source] ?? 'Video'}</span>
                 )
               )}
             </span>

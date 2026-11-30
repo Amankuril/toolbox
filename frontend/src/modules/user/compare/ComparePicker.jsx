@@ -79,13 +79,13 @@ export function ComparePicker({ open, onOpenChange, onPick }) {
       ) : visible.length ? (
         visible.map((section) => (
           <section key={section.title} className="mt-4">
-            <h3 className="mb-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">{section.title}</h3>
+            <h3 className="mb-1 text-xs font-semibold text-slate-500">{section.title}</h3>
             <ul className="divide-y divide-slate-100">
               {section.rows.map((p) => (
                 <li key={p._id} className="flex items-center gap-3 py-2.5">
                   <Thumb src={p.image?.url} alt="" className="size-14 shrink-0 rounded bg-slate-100 p-1 mix-blend-multiply" />
                   <div className="min-w-0 flex-1">
-                    {p.brand && <p className="text-[11px] font-bold tracking-[0.08em] text-slate-500 uppercase">{p.brand}</p>}
+                    {p.brand && <p className="text-[11px] font-semibold text-slate-500">{p.brand}</p>}
                     <p className="line-clamp-2 text-sm leading-snug font-medium text-slate-900">{p.name}</p>
                     <p className="price mt-0.5 text-sm text-slate-900">{formatINR(p.price)}</p>
                   </div>

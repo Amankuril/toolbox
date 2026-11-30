@@ -107,7 +107,7 @@ function ChoiceCard({ icon: Icon, title, text, onClick }) {
       <span className="grid size-10 place-items-center rounded-full bg-primary/10 text-primary">
         <Icon className="size-5" />
       </span>
-      <span className="font-display text-base font-bold text-slate-900">{title}</span>
+      <span className="font-display text-base font-semibold text-slate-900">{title}</span>
       <span className="text-sm text-slate-600">{text}</span>
     </button>
   )
@@ -215,7 +215,7 @@ function ManualOrderForm({ mode, onOpenChange, client, root, onDone }) {
       footer={
         <>
           <span className="mr-auto self-center text-sm text-slate-600">
-            Total <span className="tabular font-bold text-slate-900">{formatINR(total)}</span>
+            Total <span className="tabular font-semibold text-slate-900">{formatINR(total)}</span>
           </span>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
@@ -237,7 +237,7 @@ function ManualOrderForm({ mode, onOpenChange, client, root, onDone }) {
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-6">
           <section className="space-y-3">
-            <h3 className="text-sm font-bold tracking-wide text-slate-500 uppercase">Products</h3>
+            <h3 className="text-sm font-semibold text-slate-500">Products</h3>
             <ProductPicker client={client} root={root} onPick={(product) => setItems((list) => addItem(list, product))} />
             {errors.items && <p className="text-xs font-medium text-red-600">{errors.items}</p>}
             {items.length > 0 && (
@@ -255,7 +255,7 @@ function ManualOrderForm({ mode, onOpenChange, client, root, onDone }) {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-sm font-bold tracking-wide text-slate-500 uppercase">Customer</h3>
+            <h3 className="text-sm font-semibold text-slate-500">Customer</h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field
                 label="Mobile number"
@@ -354,7 +354,7 @@ function ManualOrderForm({ mode, onOpenChange, client, root, onDone }) {
 
 function Row({ label, value, strong }) {
   return (
-    <div className={cn('flex justify-between gap-3', strong && 'border-t border-slate-200 pt-1.5 font-bold text-slate-900')}>
+    <div className={cn('flex justify-between gap-3', strong && 'border-t border-slate-200 pt-1.5 font-semibold text-slate-900')}>
       <dt className={strong ? undefined : 'text-slate-600'}>{label}</dt>
       <dd className="tabular">{value}</dd>
     </div>

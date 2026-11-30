@@ -119,7 +119,7 @@ export function VariantsCard({ control, register, setValue, errors, tracked }) {
 
             <div className="overflow-x-auto rounded-lg border border-slate-200">
               <table className="w-full min-w-[820px] text-sm">
-                <thead className="bg-slate-50 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                <thead className="bg-slate-50 text-left text-xs font-semibold text-slate-500">
                   <tr>
                     <th className="px-3 py-2">Variant</th>
                     <th className="px-2 py-2">Price*</th>

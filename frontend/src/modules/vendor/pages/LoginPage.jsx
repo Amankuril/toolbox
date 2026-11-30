@@ -30,7 +30,7 @@ export default function VendorLoginPage() {
       <div className="hidden flex-col justify-between bg-secondary p-10 text-secondary-fg lg:flex">
         <Logo to="/" inverted suffix="Seller" />
         <div>
-          <h1 className="max-w-lg text-4xl leading-tight font-bold">Grow your tools &amp; machinery business with {siteName}.</h1>
+          <h1 className="max-w-lg text-4xl leading-tight font-semibold">Grow your tools &amp; machinery business with {siteName}.</h1>
           <ul className="mt-10 grid max-w-xl gap-6 sm:grid-cols-2">
             {PERKS.map((p) => (
               <li key={p.title} className="flex gap-3">
@@ -53,7 +53,7 @@ export default function VendorLoginPage() {
           <div className="mb-8 lg:hidden">
             <Logo to="/" suffix="Seller" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900">Sell on {siteName}</h2>
+          <h2 className="text-2xl font-semibold text-slate-900">Sell on {siteName}</h2>
           <p className="mt-1 mb-8 text-sm text-slate-500">Sign in with your mobile number or email. New sellers sign up with a mobile number.</p>
           <OtpSignIn
             audience="vendor"

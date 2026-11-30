@@ -237,7 +237,7 @@ function ImportStatus({ ctx, id, onReset }) {
                 <span className="tabular font-medium">{imp.progress}%</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                <div className={cn('h-full rounded-full transition-all', c.failed ? 'bg-amber-500' : 'bg-primary')} style={{ width: `${imp.progress}%` }} />
+                <div className={cn('h-full w-full origin-left transition-transform duration-300 ease-out', c.failed ? 'bg-amber-500' : 'bg-primary')} style={{ transform: `scaleX(${imp.progress / 100})` }} />
               </div>
               {running && <p className="mt-2 text-xs text-slate-500">You can leave this page; the import keeps running.</p>}
             </div>
@@ -296,7 +296,7 @@ function ImportStatus({ ctx, id, onReset }) {
 function Stat({ label, value, tone }) {
   return (
     <div className="rounded-lg border border-slate-200 p-3">
-      <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</p>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
       <p className={cn('tabular mt-1 text-2xl font-semibold', tone === 'success' && 'text-emerald-700', tone === 'danger' && 'text-red-600')}>
         {formatNumber(value)}
       </p>

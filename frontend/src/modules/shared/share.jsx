@@ -148,7 +148,7 @@ export function ShareDialog({ open, onOpenChange, item, onShare }) {
               <span
                 aria-hidden
                 className={cn(
-                  'grid size-11 place-items-center rounded-full font-display text-base font-bold text-white transition-transform group-hover:scale-105 [&_svg]:size-5',
+                  'grid size-11 place-items-center rounded-full font-display text-base font-semibold text-white transition-opacity group-hover:opacity-90 [&_svg]:size-5',
                   t.color,
                 )}
               >
