@@ -19,11 +19,19 @@ const SAMPLES = {
   product: { name: 'NB-WP-15 1.5-Inch 3HP Petrol Water Pump', brand: 'Neptune', price: '₹8,499', category: 'Water pumps' },
   category: { name: 'Water pumps' },
   store: { name: 'Arihant Trading Company', city: ' (Budhana, Uttar Pradesh)' },
+  blog: {},
 }
 const PLACEHOLDERS = {
   product: '{name} {brand} {price} {category} {site}',
   category: '{name} {site}',
   store: '{name} {city} {site}',
+  blog: '{site}',
+}
+const TEMPLATE_COPY = {
+  product: { title: 'Default for every product page', description: 'Used when a product has no SEO title or description of its own.' },
+  category: { title: 'Default for every category page', description: 'Used when a category has no SEO title or description of its own.' },
+  store: { title: 'Default for every seller store page', description: 'Used when a seller store has no SEO title or description of its own.' },
+  blog: { title: 'The blog’s main page (/blog)', description: 'Each article uses its own SEO fields, or else its title and summary.' },
 }
 
 /** Search engine and social share titles for the whole storefront. Pages with their own SEO fields keep them. */
@@ -38,6 +46,8 @@ function SeoForm({ settings }) {
   const canEdit = useAdminAccess().can('settings', 'manage')
   const site = settings.branding.siteName
   const [seo, setSeo] = useState(settings.seo)
+  // Profile links are edited one per line and sent as a list.
+  const [sameAs, setSameAs] = useState((settings.seo.organization?.sameAs ?? []).join('\n'))
   const [tab, setTab] = useState('home')
   const set = (group, patch) => setSeo((s) => ({ ...s, [group]: { ...s[group], ...patch } }))
   const save = useMutation({
@@ -45,6 +55,13 @@ function SeoForm({ settings }) {
       adminApi.updateSettings('seo', {
         ...seo,
         home: { ...seo.home, ogImage: seo.home.ogImage ? { media: seo.home.ogImage.media, alt: seo.home.ogImage.alt } : null },
+        organization: {
+          ...seo.organization,
+          sameAs: sameAs
+            .split(/\s+/)
+            .map((u) => u.trim())
+            .filter(Boolean),
+        },
       }),
     onSuccess: (data) => {
       qc.setQueryData(adminKeys.settings, data)
@@ -77,6 +94,8 @@ function SeoForm({ settings }) {
           { value: 'product', label: 'Product pages' },
           { value: 'category', label: 'Category pages' },
           { value: 'store', label: 'Seller stores' },
+          { value: 'blog', label: 'Blog' },
+          { value: 'search', label: 'Search engines' },
         ]}
       />
       <div className="mt-6">
@@ -138,6 +157,8 @@ function SeoForm({ settings }) {
               </CardBody>
             </Card>
           </div>
+        ) : tab === 'search' ? (
+          <SearchEnginesCard seo={seo} set={set} sameAs={sameAs} setSameAs={setSameAs} site={site} />
         ) : (
           <TemplateCard kind={tab} value={seo[tab]} onChange={(v) => set(tab, v)} site={site} />
         )}
@@ -148,13 +169,10 @@ function SeoForm({ settings }) {
 
 function TemplateCard({ kind, value, onChange, site }) {
   const vars = { site, ...SAMPLES[kind] }
-  const label = { product: 'product', category: 'category', store: 'seller store' }[kind]
+  const copy = TEMPLATE_COPY[kind]
   return (
     <Card>
-      <CardHeader
-        title={`Default for every ${label} page`}
-        description={`Used when a ${label} has no SEO title or description of its own. Fill-ins: ${PLACEHOLDERS[kind]}`}
-      />
+      <CardHeader title={copy.title} description={`${copy.description} Fill-ins: ${PLACEHOLDERS[kind]}`} />
       <CardBody className="grid gap-5 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           <Field label="Title tag template">{(p) => <Input {...p} value={value.title} maxLength={160} onChange={(e) => onChange({ ...value, title: e.target.value })} />}</Field>
@@ -172,5 +190,54 @@ function TemplateCard({ kind, value, onChange, site }) {
         </div>
       </CardBody>
     </Card>
+  )
+}
+
+/** Ownership codes for Google Search Console and Bing, and who the business is (other spellings, social profiles). */
+function SearchEnginesCard({ seo, set, sameAs, setSameAs, site }) {
+  const verification = seo.verification ?? { google: '', bing: '' }
+  const org = seo.organization ?? { alternateNames: '', sameAs: [] }
+  return (
+    <div className="flex flex-col gap-6">
+      <Card>
+        <CardHeader
+          title="Site ownership"
+          description="Google Search Console and Bing Webmaster Tools ask you to prove the site is yours. Choose the “HTML tag” method there and paste the tag (or just its code) here, save, then press Verify there."
+        />
+        <CardBody className="grid gap-4 lg:grid-cols-2">
+          <Field label="Google Search Console" hint={'e.g. <meta name="google-site-verification" content="…">'}>
+            {(p) => <Input {...p} value={verification.google} maxLength={300} onChange={(e) => set('verification', { google: e.target.value })} placeholder="Paste the tag or the code" />}
+          </Field>
+          <Field label="Bing Webmaster Tools" hint={'e.g. <meta name="msvalidate.01" content="…">'}>
+            {(p) => <Input {...p} value={verification.bing} maxLength={300} onChange={(e) => set('verification', { bing: e.target.value })} placeholder="Paste the tag or the code" />}
+          </Field>
+          <p className="text-xs text-slate-500 lg:col-span-2">
+            After verifying, submit <code>{window.location.origin}/sitemap.xml</code> under Sitemaps in both tools so every product, category and article gets found.
+          </p>
+        </CardBody>
+      </Card>
+      <Card>
+        <CardHeader title="Your business" description="Helps search engines connect searches for your name, in any spelling, to this site." />
+        <CardBody className="grid gap-4 lg:grid-cols-2">
+          <Field
+            label="Other names people search for"
+            hint={`Comma separated. Common spellings of “${site}” (with and without spaces, singular and plural) are already included.`}
+          >
+            {(p) => (
+              <Input
+                {...p}
+                value={org.alternateNames}
+                maxLength={300}
+                onChange={(e) => set('organization', { alternateNames: e.target.value })}
+                placeholder="e.g. Tools Hub India, ToolsHub Store"
+              />
+            )}
+          </Field>
+          <Field label="Social and listing profiles" hint="One link per line: Facebook, Instagram, YouTube, LinkedIn, your Google Business profile. Up to 10.">
+            {(p) => <Textarea {...p} rows={4} value={sameAs} onChange={(e) => setSameAs(e.target.value)} placeholder="https://www.instagram.com/yourstore" />}
+          </Field>
+        </CardBody>
+      </Card>
+    </div>
   )
 }

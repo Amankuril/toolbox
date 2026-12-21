@@ -38,15 +38,21 @@ async function findByEmail(audience, email) {
   return matches[0] ?? null;
 }
 
+const emailNotRegistered = () =>
+  ApiError.notFound('No account uses this email. Sign in or sign up with your mobile number.', { code: 'EMAIL_NOT_REGISTERED' });
+
 export const authService = {
-  sendOtp({ phone, email, audience }) {
-    // Deliberately does not reveal whether the number / email is registered.
+  async sendOtp({ phone, email, audience }) {
+    // Phone codes never reveal whether the number is registered. Email is sign-in only for existing
+    // accounts (new accounts sign up with a mobile number), so say so up front instead of sending a code
+    // that could only lead to a dead end.
+    if (email && !(await accounts[audience].model.exists({ email }))) throw emailNotRegistered();
     return otpService.send(audience, phone ?? email);
   },
 
   /**
-   * Existing account → signed in. New number / email → onboarding token the client exchanges on
-   * /register. Sellers must register with a mobile number (couriers and pickups need one).
+   * Existing account (by phone, or by email for accounts that already have one) → signed in.
+   * New mobile number → onboarding token the client exchanges on /register. Nobody signs up by email.
    */
   async verifyOtp({ phone, email, otp, audience }, req, res) {
     await otpService.verify(audience, phone ?? email, otp);
@@ -60,34 +66,23 @@ export const authService = {
       }
       return { status: 'authenticated', ...(await signIn({ audience, account, req, res })) };
     }
-    if (email && audience === 'vendor') {
-      throw ApiError.notFound('No seller account uses this email. Sign up with your mobile number, then you can sign in with either.', {
-        code: 'SELLER_EMAIL_NOT_FOUND',
-      });
-    }
-    return {
-      status: 'onboarding_required',
-      onboardingToken: signOnboardingToken(phone ? { phone, aud: audience } : { email, aud: audience }),
-      ...(phone ? { phone } : { email }),
-    };
+    if (email) throw emailNotRegistered();
+    return { status: 'onboarding_required', onboardingToken: signOnboardingToken({ phone, aud: audience }), phone };
   },
 
   async registerUser({ onboardingToken, name, email, accountType, businessName, gstin }, req, res) {
-    const verified = verifyOnboardingToken(onboardingToken, 'user');
+    const { phone } = verifyOnboardingToken(onboardingToken, 'user');
+    // New accounts sign up with a mobile number only (an email onboarding token issued before this change).
+    if (!phone) throw ApiError.unprocessable('Please sign up with your mobile number.', { code: 'PHONE_REQUIRED' });
 
-    const existing = verified.phone
-      ? await User.findOne({ phone: verified.phone }).lean()
-      : await User.findOne({ email: verified.email }).lean();
+    const existing = await User.findOne({ phone }).lean();
     if (existing) return signIn({ audience: 'user', account: existing, req, res });
 
-    // Signing up by email: that verified email wins over anything typed in the form.
-    const accountEmail = verified.email ?? email;
     try {
       const user = await User.create({
-        phone: verified.phone,
+        phone,
         name,
-        email: accountEmail,
-        emailVerifiedAt: verified.email ? new Date() : undefined,
+        email,
         accountType,
         business: accountType === 'business' ? { name: businessName, gstin } : undefined,
       });

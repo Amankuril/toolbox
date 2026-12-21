@@ -39,8 +39,20 @@ function createSessionStore(audience) {
 
 export const sessions = Object.fromEntries(AUDIENCES.map((a) => [a, createSessionStore(a)]))
 
-/** Whether this browser has signed in to `audience` before (avoids a pointless refresh call for guests). */
-export const hasSessionHint = (audience) => Boolean(safeStorage.get(HINT_KEY(audience)))
+/** The API sets this readable cookie alongside the 30-day refresh cookie (it holds no secret). */
+const hintCookie = (audience) => {
+  try {
+    return document.cookie.split('; ').some((c) => c === `tb_s_${audience}=1`)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Whether this browser may have a session for `audience` (avoids a pointless refresh call for guests).
+ * The cookie survives Safari's 7-day localStorage purge; localStorage covers sessions started before it existed.
+ */
+export const hasSessionHint = (audience) => hintCookie(audience) || Boolean(safeStorage.get(HINT_KEY(audience)))
 
 /** Refresh one minute before the access token expires. Set by core/api/http to avoid a cycle. */
 let refreshHandler = null

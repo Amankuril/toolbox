@@ -2,7 +2,7 @@ import { env } from '#config/env.js';
 import { cached } from '#core/cache/cached.js';
 import { ApiError } from '#core/errors/ApiError.js';
 import { Setting } from '#modules/settings/setting.model.js';
-import { SETTING_KEYS, SETTINGS } from '#modules/settings/settings.schema.js';
+import { HOME_SECTION_KINDS, LEGACY_HOME_SECTION_KINDS, SETTING_KEYS, SETTINGS } from '#modules/settings/settings.schema.js';
 import { normaliseSlabs } from '#modules/shipping/delivery.slabs.js';
 
 function isPlainObject(v) {
@@ -31,11 +31,35 @@ function upgradeShipping(shipping) {
   return shipping ? { ...shipping, deliverySlabs: normaliseSlabs(shipping) } : shipping;
 }
 
+/**
+ * A saved home layout gets the block kinds introduced since it was saved, each once, next to where the
+ * default layout has it. Blocks the admin removed later stay removed (their kind is then "known").
+ */
+export function upgradeHomepage(homepage) {
+  if (!homepage?.sections) return homepage;
+  const known = new Set(homepage.knownKinds ?? LEGACY_HOME_SECTION_KINDS);
+  const defaults = SETTINGS.homepage.defaults.sections;
+  const sections = [...homepage.sections];
+  for (const kind of HOME_SECTION_KINDS) {
+    if (known.has(kind) || sections.some((s) => s.kind === kind)) continue;
+    const at = defaults.findIndex((s) => s.kind === kind);
+    if (at === -1) continue;
+    // Before the first default block that follows it and is on this page; else at the end.
+    const next = defaults.slice(at + 1).find((d) => sections.some((s) => s.kind === d.kind && (d.kind === 'products' ? s.id === d.id : true)));
+    const index = next ? sections.findIndex((s) => s.kind === next.kind && (next.kind === 'products' ? s.id === next.id : true)) : -1;
+    const section = { ...defaults[at], id: sections.some((s) => s.id === defaults[at].id) ? `${kind}-new` : defaults[at].id };
+    if (index === -1) sections.push(section);
+    else sections.splice(index, 0, section);
+  }
+  return { ...homepage, sections, knownKinds: HOME_SECTION_KINDS };
+}
+
 const store = cached('settings', async () => {
   const docs = await Setting.find({ key: { $in: SETTING_KEYS } }).lean();
   const stored = Object.fromEntries(docs.map((d) => [d.key, d.value]));
   stored.branding = upgradeBranding(stored.branding);
   stored.shipping = upgradeShipping(stored.shipping);
+  stored.homepage = upgradeHomepage(stored.homepage);
   return Object.fromEntries(SETTING_KEYS.map((key) => [key, mergeDefaults(SETTINGS[key].defaults, stored[key])]));
 });
 

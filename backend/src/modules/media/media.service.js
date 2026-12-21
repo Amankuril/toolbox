@@ -7,20 +7,20 @@ import { Media } from './media.model.js';
 
 /** Upload folders each audience may write to. */
 export const FOLDER_ACCESS = {
-  admin: ['products', 'categories', 'vendors', 'documents', 'banners', 'branding', 'favicons', 'users', 'reviews'],
+  admin: ['products', 'categories', 'vendors', 'documents', 'banners', 'branding', 'favicons', 'users', 'reviews', 'blog'],
   vendor: ['products', 'categories', 'vendors', 'documents'],
   user: ['users', 'reviews'],
 };
 
-/** Folders that take videos: product galleries and the home page hero banner. */
-export const VIDEO_FOLDERS = ['products', 'banners'];
+/** Folders that take videos: product galleries, the home page hero banner, blog articles and customer reviews. */
+export const VIDEO_FOLDERS = ['products', 'banners', 'blog', 'reviews'];
 
 const isVideo = (doc) => doc.mimeType?.startsWith('video/');
 
 function assertFolder(folder, actor, kind = 'image') {
   if (!FOLDER_ACCESS[actor.kind]?.includes(folder)) throw ApiError.forbidden(`You cannot upload to "${folder}"`);
   if (kind === 'video' && !VIDEO_FOLDERS.includes(folder))
-    throw ApiError.badRequest('Videos can only be added to products and hero banners', { code: 'VIDEO_NOT_ALLOWED' });
+    throw ApiError.badRequest('Videos can only be added to products, hero banners, articles and reviews', { code: 'VIDEO_NOT_ALLOWED' });
 }
 
 /** A link that couldn't be fetched is the user's to fix, not a server fault. */

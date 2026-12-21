@@ -177,3 +177,91 @@ describe('reviews', () => {
     expect(stats).toEqual({ products: null, sellers: null, customers: null });
   });
 });
+
+const MP4 = Buffer.from('000000206674797069736f6d0000020069736f6d69736f32617663316d703431', 'hex');
+
+describe('review videos, store reviews and the home page', () => {
+  it('lets a verified buyer add a clip (upload or YouTube) to a product review, and admins feature it', async () => {
+    const B = bearer(buyer.accessToken);
+    const clip = (
+      await request(app).post(`${API}/user/media/videos?folder=reviews`).set(B).attach('file', MP4, { filename: 'clip.mp4', contentType: 'video/mp4' }).expect(201)
+    ).body.data;
+    expect(clip).toMatchObject({ source: 'upload' });
+    const mine = (
+      await request(app)
+        .put(`${API}/user/products/${product._id}/review`)
+        .set(B)
+        .send({ rating: 5, body: 'Sturdy wheels, easy to wring.', videos: [{ media: clip.media }, { url: 'https://youtu.be/dQw4w9WgXcQ' }] })
+        .expect(200)
+    ).body.data.review;
+    expect(mine.videos).toHaveLength(2);
+    expect(mine.videos[1]).toMatchObject({ source: 'youtube', embedUrl: expect.stringContaining('youtube-nocookie.com/embed/dQw4w9WgXcQ') });
+    // Someone else's upload can't be attached.
+    await request(app).put(`${API}/user/products/${product._id}/review`).set(bearer(other.accessToken)).send({ rating: 5, videos: [{ media: clip.media }] }).expect(403);
+
+    const A = bearer(admin.accessToken);
+    const [row] = (await request(app).get(`${API}/admin/reviews`).set(A).expect(200)).body.data;
+    expect(row.featured).toBe(false);
+    expect((await request(app).patch(`${API}/admin/reviews/${row._id}`).set(A).send({ featured: true }).expect(200)).body.data.featured).toBe(true);
+    await request(app).patch(`${API}/admin/reviews/${row._id}`).set(A).send({}).expect(422);
+  });
+
+  it('takes one store review per customer, held for approval, and re-checks it after edits', async () => {
+    const fresh = await otpSignIn(app, { phone: '9700000005', audience: 'user', register: { name: 'Meena Sharma' } });
+    const O = bearer(fresh.accessToken);
+    expect((await request(app).get(`${API}/user/store-review`).set(O).expect(200)).body.data).toEqual({ review: null });
+    const photo = (await upload(app, fresh.accessToken, 'reviews', [await testImage({ width: 800, height: 600 })]).expect(201)).body.data[0];
+    const first = (
+      await request(app)
+        .put(`${API}/user/store-review`)
+        .set(O)
+        .send({ rating: 5, title: 'Quick delivery', body: 'Ordered spare parts, came in 3 days.', city: 'Meerut', images: [{ media: photo._id }] })
+        .expect(200)
+    ).body.data.review;
+    expect(first).toMatchObject({ status: 'pending', verified: false, author: 'Meena S.', city: 'Meerut', images: [{ url: photo.url }] });
+
+    // Not public until approved.
+    expect((await request(app).get(`${API}/public/reviews?kind=store`).expect(200)).body.data).toHaveLength(0);
+
+    const A = bearer(admin.accessToken);
+    const list = (await request(app).get(`${API}/admin/reviews/store?status=pending`).set(A).expect(200)).body;
+    expect(list.meta.counts).toEqual({ pending: 1 });
+    const approved = (await request(app).patch(`${API}/admin/reviews/store/${first._id}`).set(A).send({ status: 'published', featured: true }).expect(200)).body.data;
+    expect(approved).toMatchObject({ status: 'published', featured: true });
+
+    const feed = (await request(app).get(`${API}/public/reviews`).expect(200)).body;
+    expect(feed.data.map((r) => r.kind).sort()).toEqual(['product', 'store']);
+    expect(feed.data[0]).toMatchObject({ featured: true });
+    const productRow = feed.data.find((r) => r.kind === 'product');
+    expect(productRow).toMatchObject({ author: 'Pradip P.', verified: true, product: { slug: product.slug } });
+    expect((await request(app).get(`${API}/public/reviews?withMedia=true&kind=store`).expect(200)).body.data).toHaveLength(1);
+
+    const summary = (await request(app).get(`${API}/public/reviews/summary`).expect(200)).body.data;
+    expect(summary).toMatchObject({ count: 2, average: 5, withMedia: 2 });
+
+    // Editing sends it back for approval and off the home page.
+    const edited = (await request(app).put(`${API}/user/store-review`).set(O).send({ rating: 4, body: 'Good, packing could be better.' }).expect(200)).body.data.review;
+    expect(edited.status).toBe('pending');
+    expect(edited.images).toHaveLength(1);
+    expect((await request(app).get(`${API}/public/reviews?kind=store`).expect(200)).body.data).toHaveLength(0);
+
+    // Hidden stays hidden however it's edited.
+    await request(app).patch(`${API}/admin/reviews/store/${first._id}`).set(A).send({ status: 'hidden', note: 'Spam' }).expect(200);
+    expect((await request(app).put(`${API}/user/store-review`).set(O).send({ rating: 5 }).expect(200)).body.data.review.status).toBe('hidden');
+  });
+
+  it('marks a store review from a customer with a delivered order as a verified buyer', async () => {
+    const review = (await request(app).put(`${API}/user/store-review`).set(bearer(buyer.accessToken)).send({ rating: 4, body: 'Good prices.' }).expect(200)).body.data.review;
+    expect(review.verified).toBe(true);
+  });
+
+  it('shows featured reviews on the home page, with the overall rating', async () => {
+    const { sections } = (await request(app).get(`${API}/public/home`).expect(200)).body.data;
+    const block = sections.find((s) => s.kind === 'reviews');
+    expect(block.title).toBe('What our customers say');
+    expect(block.reviews[0]).toMatchObject({ kind: 'product', featured: true, videos: expect.any(Array) });
+    expect(block.summary.count).toBeGreaterThan(0);
+    // No articles yet: the blog block is left out.
+    expect(sections.some((s) => s.kind === 'blog')).toBe(false);
+  });
+});

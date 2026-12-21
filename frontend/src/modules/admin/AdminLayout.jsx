@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  ReceiptIndianRupee,
   BellRing,
   Boxes,
   ChartColumn,
@@ -10,6 +11,7 @@ import {
   Image,
   ChartNoAxesCombined,
   LayoutTemplate,
+  Newspaper,
   KeyRound,
   LayoutDashboard,
   Package,
@@ -65,6 +67,7 @@ export default function AdminLayout() {
         allow('dashboard', { to: '/admin', end: true, label: 'Dashboard', icon: LayoutDashboard }),
         allow('dashboard', { to: '/admin/analytics', label: 'Analytics', icon: ChartNoAxesCombined }),
         allow('orders', { to: '/admin/orders', label: 'Orders', icon: ShoppingBag }),
+        allow('orders', { to: '/admin/payment-requests', label: 'Payment requests', icon: ReceiptIndianRupee }),
         allow('orders', { to: '/admin/enquiries', label: 'Enquiries', icon: BellRing }),
         allow('quotes', { to: '/admin/quotes', label: 'Bulk quotes', icon: FileText }),
         allow('reviews', { to: '/admin/reviews', label: 'Reviews', icon: Star }),
@@ -78,6 +81,7 @@ export default function AdminLayout() {
         allow('products', { to: '/admin/seo-improvements', label: 'SEO improvements', icon: Sparkles }),
         allow('banners', { to: '/admin/home-page', label: 'Home page', icon: LayoutTemplate }),
         allow('banners', { to: '/admin/banners', label: 'Banners', icon: Image }),
+        allow('content', { to: '/admin/blog', label: 'Blog', icon: Newspaper }),
         allow('marketing', { to: '/admin/coupons', label: 'Coupons', icon: TicketPercent }),
       ],
     },

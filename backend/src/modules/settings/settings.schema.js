@@ -3,7 +3,21 @@ import { hexColor, imageRef } from '#core/validation/common.js';
 import { deliverySlabsSchema } from '#modules/shipping/delivery.slabs.js';
 
 /** Blocks the home page is built from (see the homepage group). */
-export const HOME_SECTION_KINDS = ['products', 'departmentRails', 'offers', 'strip', 'partsFinder', 'brands', 'stats', 'howItWorks', 'sellCta'];
+export const HOME_SECTION_KINDS = [
+  'products',
+  'departmentRails',
+  'offers',
+  'strip',
+  'partsFinder',
+  'brands',
+  'stats',
+  'howItWorks',
+  'sellCta',
+  'reviews',
+  'blog',
+];
+/** The kinds that existed before `knownKinds` was stored: a saved layout without it knew only these. */
+export const LEGACY_HOME_SECTION_KINDS = HOME_SECTION_KINDS.slice(0, 9);
 export const HOME_PRODUCT_SOURCES = ['featured', 'bulk', 'newest', 'discount', 'category'];
 
 function homeSection(id, kind, fields = {}) {
@@ -12,6 +26,14 @@ function homeSection(id, kind, fields = {}) {
 
 export const THEME_MODULES = ['user', 'vendor', 'admin'];
 export const RADIUS_SCALE = ['none', 'sm', 'md', 'lg', 'xl'];
+
+/** The code from a verification <meta> tag: the bare value, or pulled out of the pasted tag. */
+const verificationCode = z
+  .string()
+  .trim()
+  .max(300)
+  .transform((v) => v.match(/content\s*=\s*["']([^"']+)["']/i)?.[1] ?? v)
+  .pipe(z.string().regex(/^[\w.-]*$/, 'Paste the code from the verification tag'));
 
 const moduleBrand = z.object({ logo: imageRef.nullable(), favicon: imageRef.nullable() });
 
@@ -179,11 +201,20 @@ export const SETTINGS = {
       product: z.object({ title: z.string().trim().max(160), description: z.string().trim().max(320) }),
       category: z.object({ title: z.string().trim().max(160), description: z.string().trim().max(320) }),
       store: z.object({ title: z.string().trim().max(160), description: z.string().trim().max(320) }),
+      blog: z.object({ title: z.string().trim().max(160), description: z.string().trim().max(320) }),
+      // Search Console / Bing Webmaster Tools ownership codes. Pasting the whole <meta> tag works too.
+      verification: z.object({ google: verificationCode, bing: verificationCode }),
+      /** Who the site is, for search engines' knowledge panels: other spellings of the name, social profiles. */
+      organization: z.object({
+        alternateNames: z.string().trim().max(300),
+        sameAs: z.array(z.url().max(300)).max(10),
+      }),
     }),
     defaults: {
       home: {
-        title: '{site} — Tools for a Greener Tomorrow',
-        description: 'Buy tools, machinery and spare parts from reviewed sellers across India, with bulk pricing and quotes for business buyers.',
+        title: '{site} — Buy Tools, Machinery & Spare Parts Online in India',
+        description:
+          'Buy tools, agricultural machinery, power tools and spare parts online from verified sellers across India. Bulk pricing, quotes for businesses, COD and EMI.',
         keywords: '',
         ogTitle: '',
         ogDescription: '',
@@ -195,6 +226,12 @@ export const SETTINGS = {
         description: 'Shop {name} online at {site}: compare prices from reviewed sellers, with bulk pricing and quotes.',
       },
       store: { title: '{name} | {site}', description: 'Shop tools, machinery and spare parts from {name}{city} on {site}.' },
+      blog: {
+        title: 'Blog: buying guides, tips and news | {site}',
+        description: 'Buying guides, how-tos and news about tools, farm machinery and spare parts from the {site} team.',
+      },
+      verification: { google: '', bing: '' },
+      organization: { alternateNames: '', sameAs: [] },
     },
   },
 
@@ -252,6 +289,9 @@ export const SETTINGS = {
         .max(40)
         .refine((list) => new Set(list.map((s) => s.id)).size === list.length, 'Each section once')
         .refine((list) => list.every((s) => s.kind !== 'products' || s.source !== 'category' || s.category), 'Pick a category for each category section'),
+      // Block kinds this layout was saved with, so blocks added to the site later are slotted in once
+      // (settings.service upgradeHomepage) instead of staying hidden on stores that saved a layout before.
+      knownKinds: z.array(z.string()).max(40),
     }),
     defaults: {
       sections: [
@@ -264,9 +304,12 @@ export const SETTINGS = {
         homeSection('departments', 'departmentRails', { count: 3 }),
         homeSection('brands', 'brands', { title: 'Brands' }),
         homeSection('stats', 'stats'),
+        homeSection('reviews', 'reviews', { title: 'What our customers say' }),
         homeSection('how-it-works', 'howItWorks'),
+        homeSection('blog', 'blog', { title: 'From the blog', subtitle: 'Buying guides, tips and news for farms and workshops' }),
         homeSection('sell', 'sellCta'),
       ],
+      knownKinds: HOME_SECTION_KINDS,
     },
   },
 

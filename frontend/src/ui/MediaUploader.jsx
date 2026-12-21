@@ -26,9 +26,11 @@ const keyOf = (m) => (m.kind === 'image' ? `i:${m.item.media}` : `v:${videoKey(m
  *
  * Value is mergeMedia()'s shape: `[{ kind: 'image', item: { media, url } } | { kind: 'video', item: video }]`.
  *
- * @param {{ audience: 'admin'|'vendor', uploadPath?: string, folder?: string, value: any[], onChange: (v: any[]) => void, maxImages?: number, maxVideos?: number }} props
+ * `hint` replaces the help line under the tiles; `cover={false}` drops the "Cover" badge and button (no cover photo).
+ *
+ * @param {{ audience: 'admin'|'vendor'|'user', uploadPath?: string, folder?: string, value: any[], onChange: (v: any[]) => void, maxImages?: number, maxVideos?: number, hint?: import('react').ReactNode, cover?: boolean }} props
  */
-export function MediaUploader({ audience, uploadPath = '/media', folder = 'products', value = [], onChange, maxImages = 10, maxVideos = 5 }) {
+export function MediaUploader({ audience, uploadPath = '/media', folder = 'products', value = [], onChange, maxImages = 10, maxVideos = 5, hint, cover = true }) {
   const imageInput = useRef(null)
   const videoInput = useRef(null)
   const [progress, setProgress] = useState(null)
@@ -37,7 +39,7 @@ export function MediaUploader({ audience, uploadPath = '/media', folder = 'produ
   const videoCount = value.length - imageCount
   const imagesLeft = maxImages - imageCount
   const videosLeft = maxVideos - videoCount
-  const coverIndex = value.findIndex((m) => m.kind === 'image')
+  const coverIndex = cover ? value.findIndex((m) => m.kind === 'image') : -1
   const uploading = progress !== null
   // Uploads finish after the user may have reordered; append to whatever the list is by then.
   const latest = useRef(value)
@@ -174,7 +176,7 @@ export function MediaUploader({ audience, uploadPath = '/media', folder = 'produ
                     </IconAction>
                   )}
                 </div>
-                {m.kind === 'image' && i !== coverIndex && (
+                {cover && m.kind === 'image' && i !== coverIndex && (
                   <IconAction label="Make cover (move to first)" onClick={() => move(i, 0)}>
                     <Star />
                   </IconAction>
@@ -233,8 +235,8 @@ export function MediaUploader({ audience, uploadPath = '/media', folder = 'produ
         </div>
       )}
       <p className="mt-2 text-xs text-slate-500">
-        Up to {maxImages} photos (JPG, PNG, WebP or HEIC, {IMAGE_MB} MB each) and {maxVideos} videos (MP4, WebM or MOV up to {VIDEO_MB} MB, or a YouTube /
-        Vimeo link). Buyers see them in this order; drag a tile or use the arrows to move it. The first photo is the cover.
+        {hint ?? <>Up to {maxImages} photos (JPG, PNG, WebP or HEIC, {IMAGE_MB} MB each) and {maxVideos} videos (MP4, WebM or MOV up to {VIDEO_MB} MB, or a YouTube /
+        Vimeo link). Buyers see them in this order; drag a tile or use the arrows to move it. The first photo is the cover.</>}
       </p>
     </div>
   )

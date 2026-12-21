@@ -10,6 +10,7 @@ import { requireSection } from '#modules/admins/permissions.js';
 import { authenticate, requireApprovedVendor } from '#modules/auth/auth.middleware.js';
 import authRoutes from '#modules/auth/auth.routes.js';
 import { adminBannerRoutes, publicBannerRoutes } from '#modules/banners/banner.routes.js';
+import { adminBlogRoutes, publicBlogRoutes } from '#modules/blog/blog.routes.js';
 import { cartRoutes } from '#modules/cart/cart.routes.js';
 import { adminCouponRoutes, userCouponRoutes, vendorCouponRoutes } from '#modules/coupons/coupon.routes.js';
 import { sellerCustomerRoutes, userChatRoutes, vendorLeadRoutes } from '#modules/leads/leads.routes.js';
@@ -24,6 +25,11 @@ import { adminCategoryRoutes, publicCategoryRoutes, vendorCategoryRoutes } from 
 import { dashboardService } from '#modules/dashboard/dashboard.service.js';
 import { adminMediaRouter, mediaUploadRouter } from '#modules/media/media.routes.js';
 import { manualOrderRoutes, publicPayRoutes } from '#modules/orders/manual.routes.js';
+import {
+  adminPaymentRequestRoutes,
+  publicPaymentRequestRoutes,
+  userPaymentRequestRoutes,
+} from '#modules/paymentRequests/paymentRequest.routes.js';
 import { adminAnalyticsRoutes, publicTrackRoutes, sellerAnalyticsRoutes } from '#modules/analytics/analytics.routes.js';
 import { enquiryRoutes, publicEnquiryRoutes } from '#modules/enquiries/enquiry.routes.js';
 import { adminPageRoutes, publicPageRoutes } from '#modules/pages/page.routes.js';
@@ -32,7 +38,13 @@ import { adminOrderRoutes, userOrderRoutes, vendorOrderRoutes } from '#modules/o
 import { adminProductImportRoutes, vendorProductImportRoutes } from '#modules/products/imports/import.routes.js';
 import { adminProductRoutes, publicProductRoutes, vendorProductRoutes } from '#modules/products/product.routes.js';
 import { adminQuoteRoutes, userQuoteRoutes, vendorQuoteRoutes } from '#modules/quotes/quote.routes.js';
-import { adminReviewRoutes, publicReviewRoutes, userReviewRoutes } from '#modules/reviews/review.routes.js';
+import {
+  adminReviewRoutes,
+  publicReviewFeedRoutes,
+  publicReviewRoutes,
+  userReviewRoutes,
+  userStoreReviewRoutes,
+} from '#modules/reviews/review.routes.js';
 import { storeStats } from '#modules/products/store.stats.js';
 import { adminSettingsRoutes, publicSettingsRoutes } from '#modules/settings/settings.routes.js';
 import { adminShippingRoutes, publicShippingRoutes, userShippingRoutes, vendorShippingRoutes } from '#modules/shipping/shipping.routes.js';
@@ -72,7 +84,10 @@ export function buildRoutes() {
     .use('/banners', publicBannerRoutes)
     .use('/shipping', publicShippingRoutes)
     .use('/pay', publicPayRoutes)
+    .use('/payment-requests', publicPaymentRequestRoutes)
     .use('/pages', publicPageRoutes)
+    .use('/blog', publicBlogRoutes)
+    .use('/reviews', publicReviewFeedRoutes)
     .use('/pickup-points', publicPickupRoutes)
     .use('/track', publicTrackRoutes)
     .use('/image-search', publicImageSearchRoutes)
@@ -96,8 +111,10 @@ export function buildRoutes() {
     .use('/coupons', userCouponRoutes)
     .use('/wallet', userWalletRoutes)
     .use('/orders', userOrderRoutes)
+    .use('/payment-requests', userPaymentRequestRoutes)
     .use('/quotes', userQuoteRoutes)
     .use('/products', userReviewRoutes)
+    .use('/store-review', userStoreReviewRoutes)
     .use(userShippingRoutes)
     .use(userChatRoutes)
     .use('/media', mediaUploadRouter());
@@ -157,13 +174,15 @@ export function buildRoutes() {
     .use('/analytics', requireSection('dashboard'), adminAnalyticsRoutes)
     .use('/admins', adminManagementRoutes)
     .use('/vendors', requireSection('vendors', { readableBy: ['products'], readablePath: /^\/(?:[0-9a-f]{24})?$/i }), adminVendorRoutes)
-    // Sending a coupon to customers (Coupons & offers) needs to list them, nothing more.
-    .use('/users', requireSection('customers', { readableBy: ['marketing'], readablePath: /^\/?$/ }), adminUserRoutes)
+    // Sending a coupon to customers (Coupons & offers) needs to list them, nothing more,
+    // as does asking a customer for a custom payment (Orders).
+    .use('/users', requireSection('customers', { readableBy: ['marketing', 'orders'], readablePath: /^\/?$/ }), adminUserRoutes)
     .use('/categories', requireSection('categories', { readableBy: ['products'] }), adminCategoryRoutes)
     .use('/products', requireSection('products'), adminProductRoutes)
     .use('/product-imports', requireSection('products'), adminProductImportRoutes)
     .use('/orders', requireSection('orders'), adminOrderRoutes)
     .use('/manual-orders', requireSection('orders'), manualOrderRoutes({ scope: () => ({}) }))
+    .use('/payment-requests', requireSection('orders'), adminPaymentRequestRoutes)
     .use('/enquiries', requireSection('orders'), enquiryRoutes({ scope: () => ({}) }))
     .use('/wishlists', requireSection('customers'), wishlistInsightRoutes({ scope: () => ({}) }))
     .use('/wallets', requireSection('customers'), adminWalletRoutes)
@@ -180,6 +199,7 @@ export function buildRoutes() {
     .use('/media', requireSection('media', { writeMethods: ['DELETE'] }), adminMediaRouter())
     .use('/settings', requireSection('settings'), adminSettingsRoutes)
     .use('/pages', requireSection('content'), adminPageRoutes)
+    .use('/blog', requireSection('content'), adminBlogRoutes)
     .use('/store', requireSection('store'), actAsStore, storeApi)
     .use(adminShippingRoutes);
   api.use('/admin', adminApi);

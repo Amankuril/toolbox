@@ -15,6 +15,8 @@ const sessionSchema = new Schema(
     ip: String,
     expiresAt: { type: Date, required: true },
     revokedAt: Date,
+    // The session this one was rotated into, so a lost refresh response can be recovered from.
+    replacedBy: { type: Schema.Types.ObjectId },
     revokedReason: { type: String, enum: ['rotated', 'logout', 'reuse_detected', 'admin', 'password_change'] },
   },
   { timestamps: true, versionKey: false },

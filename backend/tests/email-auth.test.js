@@ -4,6 +4,7 @@ import { redis } from '#config/redis.js';
 import { User } from '#modules/users/user.model.js';
 import { Vendor } from '#modules/vendors/vendor.model.js';
 import { mailService } from '#services/mail/mail.service.js';
+import { signOnboardingToken } from '#services/token/token.service.js';
 import { API, approvedVendor, bearer, createAdmin, otpSignIn, startTestApp, stopTestApp } from './helpers.js';
 
 let app;
@@ -22,27 +23,25 @@ beforeAll(async () => {
 afterAll(stopTestApp);
 
 describe('email sign-in', () => {
-  it('sends a code by email and signs up a new customer without a phone', async () => {
+  it('signs in an existing email-only customer, but no longer signs anyone up by email', async () => {
+    // Registered by email before email sign-up was removed: still signs in with an emailed code.
+    const legacy = await User.create({ name: 'Asha', email: 'asha@example.com', emailVerifiedAt: new Date() });
     const otp = await emailCode('Asha@Example.com', 'user');
     const mail = mailService.provider.lastMessageTo('asha@example.com');
     expect(mail.subject).toBe(`${otp} is your ToolsHubs sign-in code`);
+    const login = await request(app).post(`${API}/auth/otp/verify`).send({ email: 'asha@example.com', audience: 'user', otp }).expect(200);
+    expect(login.body.data).toMatchObject({ status: 'authenticated', account: { _id: String(legacy._id), email: 'asha@example.com' } });
 
-    const verify = await request(app).post(`${API}/auth/otp/verify`).send({ email: 'asha@example.com', audience: 'user', otp }).expect(200);
-    expect(verify.body.data).toMatchObject({ status: 'onboarding_required', email: 'asha@example.com' });
+    // A new email is turned away before any code is sent.
+    const fresh = await request(app).post(`${API}/auth/otp/send`).send({ email: 'new@example.com', audience: 'user' }).expect(404);
+    expect(fresh.body.error.code).toBe('EMAIL_NOT_REGISTERED');
+    expect(mailService.provider.lastMessageTo('new@example.com')).toBeFalsy();
 
-    const reg = await request(app)
-      .post(`${API}/auth/user/register`)
-      .send({ onboardingToken: verify.body.data.onboardingToken, name: 'Asha', email: 'someone-else@example.com' })
-      .expect(201);
-    // The verified email wins over a different one typed in the form.
-    expect(reg.body.data.account).toMatchObject({ email: 'asha@example.com', emailVerified: true, phone: null });
-
-    const again = await emailCode('asha@example.com', 'user');
-    const login = await request(app)
-      .post(`${API}/auth/otp/verify`)
-      .send({ email: 'asha@example.com', audience: 'user', otp: again })
-      .expect(200);
-    expect(login.body.data).toMatchObject({ status: 'authenticated', account: { email: 'asha@example.com' } });
+    // An email onboarding token issued before the change can't create an account either.
+    const stale = signOnboardingToken({ email: 'new@example.com', aud: 'user' });
+    const reg = await request(app).post(`${API}/auth/user/register`).send({ onboardingToken: stale, name: 'New' }).expect(422);
+    expect(reg.body.error.code).toBe('PHONE_REQUIRED');
+    expect(await User.exists({ email: 'new@example.com' })).toBeNull();
   });
 
   it('signs an existing phone customer in by the email on their profile, and marks it verified', async () => {
@@ -70,12 +69,8 @@ describe('email sign-in', () => {
     const login = await request(app).post(`${API}/auth/otp/verify`).send({ email, audience: 'vendor', otp }).expect(200);
     expect(login.body.data).toMatchObject({ status: 'authenticated', account: { _id: v.account._id } });
 
-    const unknown = await emailCode('new-seller@example.com', 'vendor');
-    const res = await request(app)
-      .post(`${API}/auth/otp/verify`)
-      .send({ email: 'new-seller@example.com', audience: 'vendor', otp: unknown })
-      .expect(404);
-    expect(res.body.error.code).toBe('SELLER_EMAIL_NOT_FOUND');
+    const res = await request(app).post(`${API}/auth/otp/send`).send({ email: 'new-seller@example.com', audience: 'vendor' }).expect(404);
+    expect(res.body.error.code).toBe('EMAIL_NOT_REGISTERED');
 
     // A new seller can't reuse an existing seller's email.
     await redis.del('otp:cooldown:vendor:+919600000003');
@@ -83,6 +78,7 @@ describe('email sign-in', () => {
   });
 
   it('applies the same cooldown, wrong-code limits and validation as phone codes', async () => {
+    await User.create({ name: 'Limits', email: 'limits@example.com' });
     await emailCode('limits@example.com', 'user');
     const again = await request(app).post(`${API}/auth/otp/send`).send({ email: 'limits@example.com', audience: 'user' }).expect(429);
     expect(again.body.error.code).toBe('OTP_COOLDOWN');

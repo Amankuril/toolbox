@@ -9,6 +9,7 @@ import { Skeleton } from '@/ui/Card'
 import { storeApi, storeKeys } from '../api'
 import { HeroCarousel } from '../components/HeroCarousel'
 import { ServiceStrip, StatsBand } from '../components/Highlights'
+import { BlogSection, ReviewsSection } from '../components/HomeStories'
 import { ProductRail, SectionHeading } from '../components/ProductCard'
 import { useCategoryTree } from '../hooks'
 import { fillTemplate, useSeoTitle } from '@/core/seo/templates'
@@ -204,6 +205,51 @@ function SellCta({ siteName }) {
   )
 }
 
+/**
+ * Plain words about what the store sells, with links into the top departments: helps visitors who scroll
+ * to the end, and gives search engines the terms people search for ("tools", "machinery", "spare parts").
+ */
+function AboutStore({ siteName, tree }) {
+  const departments = tree.slice(0, 8)
+  return (
+    <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6" aria-labelledby="about-store">
+      <div className="grid gap-6 border-t border-slate-200 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+        <div>
+          <h2 id="about-store" className="font-display text-2xl leading-tight font-semibold text-slate-900">
+            Tools, machinery and spare parts online at {siteName}
+          </h2>
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate-600">
+            {siteName} is an online tools hub for farms, workshops and businesses across India. Buy power tools, hand tools, agricultural machinery and genuine spare parts
+            from verified sellers, with bulk pricing for trade buyers, GST invoices, cash on delivery and EMI.
+          </p>
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate-600">
+            Spare parts are matched to the machine models they fit, so you can search by the model number on your machine and order the right part the first time.
+          </p>
+        </div>
+        {departments.length > 0 && (
+          <div>
+            <h3 className="eyebrow">Popular departments</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {departments.map((d) => (
+                <li key={d._id}>
+                  <Link to={`/c/${d.slug}`} className="inline-flex h-9 items-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900">
+                    {d.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/blog" className="inline-flex h-9 items-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900">
+                  Buying guides
+                </Link>
+              </li>
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
 /** One block of the admin-arranged page (Admin → Home page). */
 function HomeSection({ section: s, siteName, offers, strip }) {
   switch (s.kind) {
@@ -228,6 +274,10 @@ function HomeSection({ section: s, siteName, offers, strip }) {
       return <HowItWorks />
     case 'sellCta':
       return <SellCta siteName={siteName} />
+    case 'reviews':
+      return <ReviewsSection title={s.title} subtitle={s.subtitle} reviews={s.reviews} summary={s.summary} />
+    case 'blog':
+      return <BlogSection title={s.title} subtitle={s.subtitle} posts={s.posts} />
     default:
       return null
   }
@@ -251,7 +301,7 @@ export default function HomePage() {
       <title>{title}</title>
       <meta
         name="description"
-        content={fillTemplate(settings?.seo?.home?.description, { site: siteName }) || 'Buy tools, machinery and spare parts from reviewed sellers across India, with bulk pricing and quotes for business buyers.'}
+        content={fillTemplate(settings?.seo?.home?.description, { site: siteName }) || 'Buy tools, agricultural machinery, power tools and spare parts online from verified sellers across India. Bulk pricing, quotes for businesses, COD and EMI.'}
       />
 
       <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
@@ -268,6 +318,7 @@ export default function HomePage() {
       {home.isLoading
         ? [0, 1].map((i) => <ProductRail key={i} className="mt-16" title="" loading />)
         : (home.data?.sections ?? []).map((s) => <HomeSection key={s.id} section={s} siteName={siteName} offers={offers} strip={strip} />)}
+      {!home.isLoading && <AboutStore siteName={siteName} tree={tree} />}
     </>
   )
 }

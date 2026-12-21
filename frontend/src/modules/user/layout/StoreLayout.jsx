@@ -184,6 +184,16 @@ function Footer() {
                 Business account
               </Link>
             </li>
+            <li>
+              <Link to="/blog" className="hover:text-secondary-fg">
+                Blog &amp; buying guides
+              </Link>
+            </li>
+            <li>
+              <Link to="/reviews" className="hover:text-secondary-fg">
+                Customer reviews
+              </Link>
+            </li>
             {payments?.emiEnabled && (
               <li>
                 <Link to="/emi-calculator" className="hover:text-secondary-fg">

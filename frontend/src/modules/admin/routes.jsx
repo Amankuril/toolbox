@@ -27,6 +27,7 @@ export const adminRoutes = {
               children: [
                 { path: 'orders', ...page(() => import('./pages/OrdersPage')) },
                 { path: 'orders/:id', ...page(() => import('./pages/OrderDetailPage')) },
+                { path: 'payment-requests', ...page(() => import('./pages/PaymentRequestsPage')) },
                 { path: 'enquiries', ...page(() => import('./pages/EnquiriesPage')) },
               ],
             },
@@ -95,7 +96,15 @@ export const adminRoutes = {
               ],
             },
             { element: <RequireSection section="marketing" />, children: [{ path: 'coupons', ...page(() => import('./PlatformCouponsPage')) }] },
-            { element: <RequireSection section="content" />, children: [{ path: 'pages', ...page(() => import('./pages/ContentPagesPage')) }] },
+            {
+              element: <RequireSection section="content" />,
+              children: [
+                { path: 'pages', ...page(() => import('./pages/ContentPagesPage')) },
+                { path: 'blog', ...page(() => import('./blog/BlogPostsPage')) },
+                { path: 'blog/new', ...page(() => import('./blog/BlogEditorPage')) },
+                { path: 'blog/:id', ...page(() => import('./blog/BlogEditorPage')) },
+              ],
+            },
             {
               element: <RequireSection section="settings" />,
               children: [

@@ -1,22 +1,41 @@
 import { Fragment } from 'react'
+import { Link } from 'react-router'
 import { cn } from '@/core/lib/cn'
 
-/** **bold** inside a line. Text only, never HTML, so admin-written content can't inject markup. */
+/** Site paths and http(s) links only; anything else (javascript:, data:…) stays plain text. */
+const safeHref = (url) => (/^(\/(?!\/)|https?:\/\/)/i.test(url) ? url : null)
+
+/** **bold** and [text](link) inside a line. Text only, never HTML, so admin-written content can't inject markup. */
 function inline(text) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
-      <strong key={i} className="font-semibold text-slate-900">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    ),
-  )
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-slate-900">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+    const href = link && safeHref(link[2])
+    if (href) {
+      const cls = 'font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary'
+      return href.startsWith('/') ? (
+        <Link key={i} to={href} className={cls}>
+          {link[1]}
+        </Link>
+      ) : (
+        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {link[1]}
+        </a>
+      )
+    }
+    return <Fragment key={i}>{link ? link[1] : part}</Fragment>
+  })
 }
 
 /**
- * Light formatting for admin-written pages: "## " and "### " headings, "- " bullet lists, **bold**,
- * blank lines between paragraphs.
+ * Light formatting for admin-written pages and articles: "## " and "### " headings, "- " bullet lists, **bold**,
+ * [links](/c/tillers), blank lines between paragraphs.
  */
 export function RichText({ text, className }) {
   const blocks = []

@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BadgeCheck, Camera, ChevronLeft, ChevronRight, PencilLine, Star, X } from 'lucide-react'
-import { Dialog as RDialog } from 'radix-ui'
+import { BadgeCheck, Camera, PencilLine, Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { toast } from 'sonner'
@@ -11,13 +10,13 @@ import { formatNumber } from '@/core/lib/format'
 import { Button } from '@/ui/Button'
 import { Dialog } from '@/ui/Dialog'
 import { Field, Input, Textarea } from '@/ui/Field'
-import { ImageUploader } from '@/ui/ImageUploader'
 import { storeApi, storeKeys, userApi } from '../api'
 import { SectionHeading } from './ProductCard'
 import { Stars } from './Stars'
+import { MediaViewer, ReviewMediaField, ReviewMediaStrip, StarPicker } from './reviewKit'
+import { fromMediaField, monthYear, toMediaField, useMediaViewer } from './reviewHelpers'
 
 const PAGE = 5
-const monthYear = (d) => new Date(d).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
 const SORTS = [
   ['recent', 'Most recent'],
   ['highest', 'Highest rated'],
@@ -34,7 +33,7 @@ export function Reviews({ product }) {
   const [sort, setSort] = useState('recent')
   const [rating, setRating] = useState(null)
   const [withImages, setWithImages] = useState(false)
-  const [viewer, setViewer] = useState(null)
+  const viewer = useMediaViewer()
   const params = { page: 1, limit, sort, ...(rating ? { rating } : {}), ...(withImages ? { withImages: true } : {}) }
   const { data, isLoading } = useQuery({
     queryKey: storeKeys.reviews(product._id, params),
@@ -152,7 +151,7 @@ export function Reviews({ product }) {
                     <li key={`${ph.review}-${i}`} className="shrink-0">
                       <button
                         type="button"
-                        onClick={() => setViewer({ images: photos, index: i })}
+                        onClick={() => viewer.open(photos.map((item) => ({ kind: 'image', item })), i)}
                         className="block size-20 overflow-hidden rounded-md border border-slate-200 bg-slate-100 sm:size-24"
                         aria-label={`Customer photo ${i + 1} of ${photos.length}`}
                       >
@@ -211,22 +210,9 @@ export function Reviews({ product }) {
                   </div>
                   {r.title && <p className="font-semibold text-slate-900">{r.title}</p>}
                   {r.body && <p className="text-[0.9375rem] leading-relaxed whitespace-pre-line text-slate-700">{r.body}</p>}
-                  {r.images?.length > 0 && (
-                    <ul className="flex flex-wrap gap-2 pt-1">
-                      {r.images.map((img, i) => (
-                        <li key={img.url}>
-                          <button
-                            type="button"
-                            onClick={() => setViewer({ images: r.images, index: i })}
-                            className="block size-16 overflow-hidden rounded-md border border-slate-200 bg-slate-100 sm:size-20"
-                            aria-label={`Photo ${i + 1} from ${r.author}`}
-                          >
-                            <img src={img.url} alt={img.alt ?? ''} loading="lazy" className="size-full object-cover" />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <div className="pt-1">
+                    <ReviewMediaStrip review={r} onOpen={viewer.open} />
+                  </div>
                   <p className="text-xs text-slate-500">{r.author}</p>
                 </li>
               ))}
@@ -239,68 +225,11 @@ export function Reviews({ product }) {
           </div>
         </div>
       )}
-      <PhotoViewer viewer={viewer} onClose={() => setViewer(null)} onIndex={(index) => setViewer((v) => ({ ...v, index }))} />
+      <MediaViewer {...viewer.props} />
     </section>
   )
 }
 
-/** Full-size photo with prev/next; arrow keys work while open. */
-function PhotoViewer({ viewer, onClose, onIndex }) {
-  const n = viewer?.images.length ?? 0
-  const img = viewer?.images[viewer.index]
-  const go = (d) => onIndex((viewer.index + d + n) % n)
-  return (
-    <RDialog.Root open={Boolean(viewer)} onOpenChange={(o) => !o && onClose()}>
-      <RDialog.Portal>
-        <RDialog.Overlay className="fixed inset-0 z-50 bg-slate-950/85" />
-        <RDialog.Content
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 focus:outline-none sm:p-12"
-          onKeyDown={(e) => {
-            if (n < 2) return
-            if (e.key === 'ArrowLeft') go(-1)
-            if (e.key === 'ArrowRight') go(1)
-          }}
-        >
-          <RDialog.Title className="sr-only">Customer photo</RDialog.Title>
-          <RDialog.Description className="sr-only">{n > 1 ? `Photo ${viewer.index + 1} of ${n}` : 'Photo'}</RDialog.Description>
-          {img && <img src={img.url} alt={img.alt ?? ''} className="max-h-full max-w-full rounded-md object-contain" />}
-          <RDialog.Close
-            className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
-            aria-label="Close"
-          >
-            <X className="size-5" />
-          </RDialog.Close>
-          {n > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label="Previous photo"
-                className="absolute left-3 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label="Next photo"
-                className="absolute right-3 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
-              >
-                <ChevronRight className="size-5" />
-              </button>
-              <span className="code absolute bottom-4 text-xs tracking-widest text-white/70">
-                {viewer.index + 1} / {n}
-              </span>
-            </>
-          )}
-        </RDialog.Content>
-      </RDialog.Portal>
-    </RDialog.Root>
-  )
-}
-
-const LABELS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
-const MAX_PHOTOS = 5
 
 function ReviewDialog({ product, existing, trigger }) {
   const qc = useQueryClient()
@@ -309,9 +238,8 @@ function ReviewDialog({ product, existing, trigger }) {
     rating: existing?.rating ?? 0,
     title: existing?.title ?? '',
     body: existing?.body ?? '',
-    images: (existing?.images ?? []).map((i) => ({ media: i.media, url: i.url })),
+    media: toMediaField(existing),
   })
-  const [hover, setHover] = useState(0)
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ['public', 'reviews', product._id] })
     qc.invalidateQueries({ queryKey: storeKeys.myReview(product._id) })
@@ -323,7 +251,7 @@ function ReviewDialog({ product, existing, trigger }) {
         rating: form.rating,
         title: form.title.trim() || undefined,
         body: form.body.trim() || undefined,
-        images: form.images.map((i) => ({ media: i.media })),
+        ...fromMediaField(form.media),
       }),
     onSuccess: () => {
       refresh()
@@ -341,7 +269,6 @@ function ReviewDialog({ product, existing, trigger }) {
     },
     onError: (err) => toast.error(errorMessage(err)),
   })
-  const shown = hover || form.rating
 
   return (
     <Dialog
@@ -367,27 +294,7 @@ function ReviewDialog({ product, existing, trigger }) {
       }
     >
       <div className="flex flex-col gap-5">
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold text-slate-900">Your rating</legend>
-          <div className="flex items-center gap-3" onMouseLeave={() => setHover(0)}>
-            <div className="flex gap-1">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-label={`${n} star${n === 1 ? '' : 's'}`}
-                  aria-pressed={form.rating === n}
-                  onMouseEnter={() => setHover(n)}
-                  onClick={() => setForm({ ...form, rating: n })}
-                  className="grid size-11 place-items-center rounded-md hover:bg-amber-50"
-                >
-                  <Star className={cn('size-7', n <= shown ? 'fill-amber-500 text-amber-500' : 'text-slate-300')} strokeWidth={n <= shown ? 0 : 1.6} />
-                </button>
-              ))}
-            </div>
-            <span className="text-sm font-semibold text-slate-700">{LABELS[shown]}</span>
-          </div>
-        </fieldset>
+        <StarPicker value={form.rating} onChange={(rating) => setForm({ ...form, rating })} />
         <Field label="Headline" hint="Optional">
           {(p) => (
             <Input
@@ -402,23 +309,7 @@ function ReviewDialog({ product, existing, trigger }) {
         <Field label="Your review" hint="Optional. How did it perform, and for what job?">
           {(p) => <Textarea {...p} rows={5} maxLength={2000} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} />}
         </Field>
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-semibold text-slate-900">
-            Add photos <span className="font-normal text-slate-500">· Optional, up to {MAX_PHOTOS}</span>
-          </p>
-          <ImageUploader
-            audience="user"
-            folder="reviews"
-            max={MAX_PHOTOS}
-            cover={false}
-            compact
-            label="Add photo"
-            gridClassName="grid-cols-3 sm:grid-cols-5"
-            value={form.images}
-            onChange={(images) => setForm((f) => ({ ...f, images }))}
-          />
-          <p className="text-xs text-slate-500">Show the product in use: the build, the finish, the job it did.</p>
-        </div>
+        <ReviewMediaField value={form.media} onChange={(media) => setForm((f) => ({ ...f, media }))} />
         <p className="text-xs text-slate-500">Your review shows your first name and last initial, marked as a verified purchase.</p>
       </div>
     </Dialog>

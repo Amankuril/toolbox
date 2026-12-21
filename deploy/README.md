@@ -44,8 +44,8 @@ npm 12 blocks dependency install scripts by default. `argon2` and `sharp` ship p
 ### Production `.env` checklist
 
 - `NODE_ENV=production`
-- `CORS_ORIGINS=https://example.com` (required in production)
-- `PUBLIC_APP_URL=https://example.com`: canonical URLs, the sitemap, robots.txt and social previews are built from it. Leaving the localhost default would point search engines at localhost.
+- `CORS_ORIGINS=https://toolshubs.in` (required in production)
+- `PUBLIC_APP_URL=https://toolshubs.in`: canonical URLs, the sitemap, robots.txt and social previews are built from it. Leaving the localhost default would point search engines at localhost.
 - Fresh secrets for `JWT_ACCESS_SECRET`, `JWT_ONBOARDING_SECRET`, `OTP_HMAC_SECRET` and `DATA_ENCRYPTION_KEY`. Never reuse development values.
 - **Back up `DATA_ENCRYPTION_KEY`.** Vendor bank account numbers can't be decrypted without it.
 - `SMS_PROVIDER=smsindiahub` with your API key, sender ID, route, DLT `ENTITY_ID`, `OTP_TEMPLATE_ID`, and `SMSINDIAHUB_OTP_TEMPLATE`. The template text must match the DLT-approved template exactly. The server refuses to start in production with the `console` provider.
@@ -69,23 +69,25 @@ rsync -a --delete dist/ /var/www/toolbox/frontend/
 sudo cp deploy/nginx/toolbox.conf /etc/nginx/sites-available/toolbox.conf
 sudo cp deploy/nginx/toolbox-security-headers.conf deploy/nginx/toolbox-proxy.conf /etc/nginx/snippets/
 sudo ln -s /etc/nginx/sites-available/toolbox.conf /etc/nginx/sites-enabled/
-# replace example.com, then:
-sudo certbot certonly --webroot -w /var/www/certbot -d example.com -d www.example.com
+# the config is set up for toolshubs.in; for another domain, replace every "toolshubs.in", then:
+sudo certbot certonly --webroot -w /var/www/certbot -d toolshubs.in -d www.toolshubs.in
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
 The config:
 - serves the SPA, with `index.html` revalidated on every load and hashed assets cached for a year;
+- redirects `www.toolshubs.in` and plain http to `https://toolshubs.in` (301). One address matters: sign-in cookies belong to one host, so a visitor who signed in on `www` looked signed out on the bare domain, and search engines split a site's ranking between two copies;
 - proxies `/api` to the API, with tighter edge rate limits on OTP and admin login;
 - serves `/uploads` straight from disk, `.webp` only;
-- sends `/`, `/p/…`, `/c/…`, `/store/…`, `/robots.txt` and `/sitemap.xml` to the API, which fills `index.html` in with each page's title, description, canonical URL, structured data and content for search engines (it reads the build from `FRONTEND_DIST_DIR`, default `/var/www/toolbox/frontend`). If the API is down, these pages fall back to the plain SPA;
+- sends `/`, `/p/…`, `/c/…`, `/store/…`, `/pages/…`, `/blog`, `/blog/…`, `/reviews`, `/robots.txt` and `/sitemap.xml` to the API, which fills `index.html` in with each page's title, description, canonical URL, structured data and content for search engines (it reads the build from `FRONTEND_DIST_DIR`, default `/var/www/toolbox/frontend`). If the API is down, these pages fall back to the plain SPA;
 - sets HSTS and a CSP that allows Razorpay Checkout and Cloudinary images.
 
 ## 6. Third-party setup
 
-- **Razorpay:** create a webhook to `https://example.com/api/v1/webhooks/razorpay` with the events `payment.captured`, `payment.failed` and `order.paid`. Put its secret in `RAZORPAY_WEBHOOK_SECRET`. Enable auto-capture in the dashboard. Then turn on **Admin → Settings → Payments**.
+- **Razorpay:** create a webhook to `https://toolshubs.in/api/v1/webhooks/razorpay` with the events `payment.captured`, `payment.failed` and `order.paid`. Put its secret in `RAZORPAY_WEBHOOK_SECRET`. Enable auto-capture in the dashboard. Then turn on **Admin → Settings → Payments**.
 - **Shipmozo:** copy the public/private keys from the Shipmozo panel profile into `SHIPMOZO_PUBLIC_KEY` / `SHIPMOZO_PRIVATE_KEY` (server only; `SHIPMOZO_BASE_URL` must not end with `/`). If you want automatic courier assignment, configure **Settings → Auto assign** in the Shipmozo panel first. Then enable **Admin → Settings → Shipping → Shipmozo** and use *Test connection*. Shipmozo's guide documents no webhooks, so tracking is polled every 10 minutes by the API's job runner.
 - **SMSIndiaHub:** register the OTP template on DLT and copy the template ID and PE ID into `.env`.
+- **Google Search Console and Bing Webmaster Tools:** add `https://toolshubs.in` as a property, pick the *HTML tag* method, paste the tag into **Admin → SEO settings → Search engines** and save, then press *Verify*. Submit `https://toolshubs.in/sitemap.xml` under *Sitemaps* in both. Check that `curl -s https://toolshubs.in/ | grep '<title>'` shows the home title from SEO settings: if it shows the plain build title, nginx is not sending pages to the API (step 5).
 - **Cloudinary:** add the credentials, then flip **Admin → Settings → Storage**. Existing local images keep working, because every file remembers where it was stored.
 
 ## 7. Deploying updates

@@ -13,7 +13,7 @@ const SORTS = {
 };
 
 /** "Pradip Kumar Panigrahi" → "Pradip P." — enough to feel real, not enough to identify. */
-function displayName(name) {
+export function displayName(name) {
   const parts = String(name ?? '')
     .trim()
     .split(/\s+/)
@@ -29,6 +29,7 @@ export function serializeReview(r, { admin = false } = {}) {
     title: r.title ?? null,
     body: r.body ?? null,
     images: (r.images ?? []).map((i) => ({ url: i.url, alt: i.alt ?? null, media: i.media })),
+    videos: r.videos ?? [],
     author: displayName(r.user?.name),
     verified: true,
     purchasedAt: r.purchasedAt ?? null,
@@ -37,6 +38,7 @@ export function serializeReview(r, { admin = false } = {}) {
     ...(admin
       ? {
           status: r.status,
+          featured: Boolean(r.featured),
           product: r.product,
           user: r.user ? { _id: r.user._id, name: r.user.name, phone: r.user.phone ?? null } : null,
           order: r.order,
@@ -117,7 +119,7 @@ export const reviewService = {
     return { review: review ? { ...serializeReview(review), status: review.status } : null, canReview: Boolean(purchase) };
   },
 
-  async upsert(user, productId, { rating, title, body, images }) {
+  async upsert(user, productId, { rating, title, body, images, videos }) {
     const product = await Product.findOne({ _id: productId, ...VISIBLE }, 'vendor').lean();
     if (!product) throw ApiError.notFound('Product not found');
     const purchase = await deliveredPurchase(user._id, productId);
@@ -127,9 +129,18 @@ export const reviewService = {
     const existing = await Review.findOne({ product: productId, user: user._id });
     // Omitted → keep the current photos; [] → remove them all.
     const photos = images === undefined ? undefined : await mediaService.resolve(images, { kind: 'user', id: user._id });
+    const clips = videos === undefined ? undefined : await mediaService.resolveVideos(videos, { kind: 'user', id: user._id });
     // An admin-hidden review stays hidden even if edited; the customer can't re-publish it.
     const review = existing ?? new Review({ product: productId, vendor: product.vendor, user: user._id });
-    review.set({ order: purchase.order, purchasedAt: purchase.purchasedAt, rating, title, body, ...(photos ? { images: photos } : {}) });
+    review.set({
+      order: purchase.order,
+      purchasedAt: purchase.purchasedAt,
+      rating,
+      title,
+      body,
+      ...(photos ? { images: photos } : {}),
+      ...(clips ? { videos: clips } : {}),
+    });
     try {
       await review.save();
     } catch (err) {
@@ -148,8 +159,13 @@ export const reviewService = {
 
   /* ─────────────── Admin ─────────────── */
 
-  async adminList({ page, limit, status, rating, product }) {
-    const filter = { ...(status ? { status } : {}), ...(rating ? { rating } : {}), ...(product ? { product } : {}) };
+  async adminList({ page, limit, status, rating, product, featured }) {
+    const filter = {
+      ...(status ? { status } : {}),
+      ...(rating ? { rating } : {}),
+      ...(product ? { product } : {}),
+      ...(featured !== undefined ? { featured } : {}),
+    };
     const [rows, total] = await Promise.all([
       Review.find(filter)
         .sort({ createdAt: -1 })
@@ -171,11 +187,16 @@ export const reviewService = {
     };
   },
 
-  async moderate(id, { status, note }, admin) {
+  async moderate(id, { status, note, featured }, admin) {
     const review = await Review.findById(id);
     if (!review) throw ApiError.notFound('Review not found');
-    review.status = status;
-    review.moderation = { note, at: new Date(), by: admin.id };
+    if (status) {
+      review.status = status;
+      review.moderation = { note, at: new Date(), by: admin.id };
+    }
+    if (featured !== undefined) review.featured = featured;
+    // Only published reviews can be shown on the home page.
+    if (review.status !== 'published') review.featured = false;
     await review.save();
     await refreshRating(review.product);
     return serializeReview((await Review.findById(id).populate('user', 'name phone').lean()) ?? review, { admin: true });

@@ -1,7 +1,9 @@
 import { catalogGeneration, remember } from '#core/cache/cached.js';
+import { blogService } from '#modules/blog/blog.service.js';
 import { Category } from '#modules/categories/category.model.js';
 import { categoryService } from '#modules/categories/category.service.js';
 import { productService } from '#modules/products/product.service.js';
+import { storeReviewService } from '#modules/reviews/storeReview.service.js';
 import { settingsService } from '#services/settings/settings.service.js';
 
 const PER_ROW = 12;
@@ -96,7 +98,12 @@ export async function buildHomePage() {
     }),
   );
   const candidates = new Map(productSections.map((s, i) => [s.id, fetched[i]]));
-  const brands = expanded.some((s) => s.kind === 'brands') ? await brandFacet(gen) : null;
+  const has = (kind) => expanded.some((s) => s.kind === kind);
+  const [brands, posts, reviews] = await Promise.all([
+    has('brands') ? brandFacet(gen) : null,
+    has('blog') ? blogService.latest(3) : null,
+    has('reviews') ? storeReviewService.forHome(8) : null,
+  ]);
 
   const used = new Set();
   const out = [];
@@ -114,6 +121,11 @@ export async function buildHomePage() {
       });
     } else if (s.kind === 'brands') {
       if (brands?.length) out.push({ ...base, brands: brands.slice(0, 12) });
+    } else if (s.kind === 'blog') {
+      if (posts?.length) out.push({ ...base, posts });
+    } else if (s.kind === 'reviews') {
+      // Shown even before the first review, as an invitation to write one.
+      out.push({ ...base, reviews: reviews.items, summary: reviews.summary });
     } else {
       out.push(base);
     }

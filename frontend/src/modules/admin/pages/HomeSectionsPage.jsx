@@ -30,6 +30,8 @@ const KINDS = {
   stats: { label: 'Stats band', help: 'Products, sellers and categories on the site.', single: true },
   howItWorks: { label: 'How it works', help: 'Four reasons to buy here.', single: true },
   sellCta: { label: 'Sell with us', help: 'Invites dealers to open a store.', single: true },
+  reviews: { label: 'Customer reviews', help: 'Real reviews with photos and videos. Starred ones (Reviews page) come first.', single: true },
+  blog: { label: 'From the blog', help: 'The latest articles, featured first. Hidden until one is published.', single: true },
 }
 
 const SOURCES = [

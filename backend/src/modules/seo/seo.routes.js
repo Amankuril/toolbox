@@ -39,6 +39,8 @@ function renderContent(c) {
   if (c.image) parts.push(`<img src="${escapeHtml(c.image.src)}" alt="${escapeHtml(c.image.alt)}" width="440">`);
   if (c.facts?.length) parts.push(`<ul>${c.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`);
   if (c.intro) parts.push(`<p>${escapeHtml(c.intro)}</p>`);
+  // Pre-rendered and escaped by seo/richtext.html.js (blog articles).
+  if (c.html) parts.push(`<article>${c.html}</article>`);
   if (c.body)
     parts.push(
       `<section><h2>Description</h2>${c.body
@@ -82,6 +84,10 @@ function renderHead(page) {
   meta('property', 'og:locale', 'en_IN');
   meta('property', 'og:image', page.image);
   meta('property', 'og:image:alt', page.imageAlt);
+  meta('property', 'article:published_time', page.article?.publishedTime && new Date(page.article.publishedTime).toISOString());
+  meta('property', 'article:modified_time', page.article?.modifiedTime && new Date(page.article.modifiedTime).toISOString());
+  meta('property', 'article:section', page.article?.section);
+  for (const tag of page.article?.tags ?? []) meta('property', 'article:tag', tag);
   meta('property', 'product:price:amount', page.price?.amount);
   meta('property', 'product:price:currency', page.price?.currency);
   meta('name', 'twitter:card', page.image ? 'summary_large_image' : 'summary');
@@ -102,13 +108,24 @@ function faviconTag(favicon) {
   return `<link id="app-favicon" rel="icon"${type} href="${escapeHtml(favicon.url)}" />`;
 }
 
-function renderPage(html, page, favicon) {
+/** Search Console / Bing Webmaster ownership tags, on every crawlable page. */
+function verificationTags(v) {
+  return [
+    v?.google && `<meta data-ssr name="google-site-verification" content="${escapeHtml(v.google)}">`,
+    v?.bing && `<meta data-ssr name="msvalidate.01" content="${escapeHtml(v.bing)}">`,
+  ]
+    .filter(Boolean)
+    .join('\n    ');
+}
+
+function renderPage(html, page, favicon, verification) {
   const icon = faviconTag(favicon);
+  const verify = page.status === 404 ? '' : verificationTags(verification);
   return html
     .replace(/<link\s+id="app-favicon"[^>]*>/i, (tag) => icon ?? tag)
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\s+name="description"[^>]*>/i, '')
-    .replace('</head>', `  ${renderHead(page)}\n  </head>`)
+    .replace('</head>', `  ${renderHead(page)}${verify ? `\n    ${verify}` : ''}\n  </head>`)
     .replace(/<div id="root"><\/div>/, `<div id="root">${renderContent(page.content)}</div>`);
 }
 
@@ -122,13 +139,13 @@ const page = (load) => async (req, res, next) => {
     return res.status(503).type('text/plain').send('Storefront build not found');
   }
   try {
-    const [data, branding] = await Promise.all([load(req.params), settingsService.get('branding')]);
+    const [data, branding, seo] = await Promise.all([load(req.params), settingsService.get('branding'), settingsService.get('seo')]);
     // Same rule as nginx's index.html: always revalidate so a deploy reaches users immediately.
     res
       .status(data.status ?? 200)
       .set('Cache-Control', 'no-cache')
       .type('html')
-      .send(renderPage(html, data, branding.modules.user.favicon));
+      .send(renderPage(html, data, branding.modules.user.favicon, seo.verification));
   } catch (err) {
     next(err);
   }
@@ -165,6 +182,18 @@ export const seoRoutes = Router()
   .get(
     '/pages/:slug',
     page(({ slug }) => seoService.page(slug.toLowerCase())),
+  )
+  .get(
+    '/blog',
+    page(() => seoService.blogIndex()),
+  )
+  .get(
+    '/blog/:slug',
+    page(({ slug }) => seoService.blogPost(slug.toLowerCase())),
+  )
+  .get(
+    '/reviews',
+    page(() => seoService.reviews()),
   );
 
 const auditQuery = z.object({

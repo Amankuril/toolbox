@@ -12,7 +12,7 @@ import { formatINR, formatNumber } from '@/core/lib/format'
 import { priceFor, usableTiers } from '@/core/lib/pricing'
 import { useBranding } from '@/core/settings/usePublicSettings'
 import { Thumb } from '@/ui/Brand'
-import { VideoPreview } from '@/ui/VideoPreview'
+import { VideoPlayer, VideoPreview } from '@/ui/VideoPreview'
 import { Sticker } from '@/ui/Badge'
 import { Button } from '@/ui/Button'
 import { EmptyState, Skeleton } from '@/ui/Card'
@@ -130,23 +130,6 @@ function galleryFor(p, variant) {
   const media = mergeMedia(p.images, p.videos, p.mediaOrder)
   if (!variant?.image) return media
   return [{ kind: 'image', item: variant.image }, ...media.filter((m) => !(m.kind === 'image' && m.item.url === variant.image.url))]
-}
-
-function VideoPlayer({ video, title }) {
-  if (video.source === 'upload') {
-    return <video src={video.url} controls playsInline preload="metadata" className="aspect-video w-full rounded-md bg-black" title={title} />
-  }
-  return (
-    <iframe
-      src={video.embedUrl}
-      title={title}
-      className="aspect-video w-full rounded-md bg-black"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowFullScreen
-      referrerPolicy="strict-origin-when-cross-origin"
-      loading="lazy"
-    />
-  )
 }
 
 const SECTIONS = [

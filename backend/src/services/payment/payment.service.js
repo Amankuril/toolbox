@@ -12,8 +12,8 @@ import { createRazorpayProvider } from './providers/razorpay.provider.js';
 
 const CURRENCY = 'INR';
 
-// Gateway payments that aren't for an order (wallet top-ups) are settled here when registered.
-let unknownOrderHandler = null;
+// Gateway payments that aren't for an order (wallet top-ups, custom payment links) are settled by these.
+const unknownOrderHandlers = [];
 
 let razorpay = env.razorpayConfigured
   ? createRazorpayProvider({
@@ -54,9 +54,9 @@ export const paymentService = {
     razorpay = provider;
   },
 
-  /** `fn(providerOrderId, paymentId)` → true when it handled a payment that isn't for an order. */
+  /** Adds `fn(providerOrderId, paymentId)` → true when it handled a payment that isn't for an order. */
   useUnknownOrderHandler(fn) {
-    unknownOrderHandler = fn;
+    if (!unknownOrderHandlers.includes(fn)) unknownOrderHandlers.push(fn);
   },
 
   /* ─────────────────────────── Checkout Payloads ─────────────────────────── */
@@ -420,10 +420,12 @@ export const paymentService = {
       await PaymentEvent.updateOne({ provider: 'razorpay', eventId: id }, { processedAt: new Date() });
       return { processed: true };
     } catch (err) {
-      if (err instanceof ApiError && err.code === 'PAYMENT_ORDER_UNKNOWN' && unknownOrderHandler && (event.event === 'payment.captured' || event.event === 'order.paid')) {
-        if (await unknownOrderHandler(providerOrderId, payment?.id)) {
-          await PaymentEvent.updateOne({ provider: 'razorpay', eventId: id }, { processedAt: new Date() });
-          return { processed: true };
+      if (err instanceof ApiError && err.code === 'PAYMENT_ORDER_UNKNOWN' && (event.event === 'payment.captured' || event.event === 'order.paid')) {
+        for (const handler of unknownOrderHandlers) {
+          if (await handler(providerOrderId, payment?.id)) {
+            await PaymentEvent.updateOne({ provider: 'razorpay', eventId: id }, { processedAt: new Date() });
+            return { processed: true };
+          }
         }
       }
       if (err instanceof ApiError && err.code === 'PAYMENT_ORDER_UNKNOWN') {

@@ -1,5 +1,5 @@
 import { queryClient } from '@/app/queryClient'
-import { api, list, one } from '@/core/api/http'
+import { api, list, one, publicApi } from '@/core/api/http'
 import { manualOrderClient } from '@/modules/shared/manualOrders'
 import { createImportApi } from '@/modules/shared/productImportApi'
 
@@ -48,6 +48,29 @@ export const platformCouponApi = {
   shareCoupon: (id, userIds) => one(a.post(`/coupons/${id}/share`, { userIds })),
   // Admins send to any active customer.
   customers: (params) => list(a.get('/users', { params: { ...params, status: 'active' } })),
+}
+
+/** Custom amounts asked of a customer and paid by link (not orders). */
+export const paymentRequestApi = {
+  list: (params) => list(a.get('/payment-requests', { params })),
+  create: (body) => one(a.post('/payment-requests', body)),
+  cancel: (id) => one(a.post(`/payment-requests/${id}/cancel`)),
+  receipt: (id) => a.get(`/payment-requests/${id}/receipt`, { responseType: 'blob' }),
+  customers: (params) => list(a.get('/users', { params: { ...params, status: 'active' } })),
+}
+
+export const BLOG_ROOT = ['admin', 'blog']
+
+/** Articles at /blog: written with text, photo, video and quote blocks. */
+export const blogApi = {
+  list: (params) => list(a.get('/blog', { params })),
+  get: (id) => one(a.get(`/blog/${id}`)),
+  vocabulary: () => one(a.get('/blog/vocabulary')),
+  create: (body) => one(a.post('/blog', body)),
+  update: (id, body) => one(a.patch(`/blog/${id}`, body)),
+  remove: (id) => one(a.delete(`/blog/${id}`)),
+  // The storefront search: live products only, and open to admins without catalogue access.
+  products: (params) => list(publicApi.get('/public/products', { params })),
 }
 
 export const adminApi = {
@@ -127,6 +150,8 @@ export const adminApi = {
   quotes: (params) => list(a.get('/quotes', { params })),
   reviews: (params) => list(a.get('/reviews', { params })),
   moderateReview: (id, body) => one(a.patch(`/reviews/${id}`, body)),
+  storeReviews: (params) => list(a.get('/reviews/store', { params })),
+  moderateStoreReview: (id, body) => one(a.patch(`/reviews/store/${id}`, body)),
   quote: (id) => one(a.get(`/quotes/${id}`)),
 
   banners: () => one(a.get('/banners')),

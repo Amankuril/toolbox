@@ -114,6 +114,48 @@ describe('refresh token rotation', () => {
     await request(app).post(`${API}/auth/user/refresh`).set('Cookie', second).expect(401);
   });
 
+  it('recovers when the browser lost a refresh response (tab closed mid-refresh), but not for another browser', async () => {
+    const UA = 'Mozilla/5.0 (Linux; Android 14) Chrome/131';
+    const { cookie } = await otpSignIn(app, { phone: '9000000012', audience: 'user', register: { name: 'Closer' } });
+    const first = refreshCookie(cookie, 'user');
+
+    // The server rotates, but the response never reaches the browser, which keeps `first`.
+    await request(app).post(`${API}/auth/user/refresh`).set('Cookie', first).set('User-Agent', UA).expect(200);
+    await Session.updateMany({ revokedReason: 'rotated' }, { revokedAt: new Date(Date.now() - 5 * 24 * 3600_000) });
+
+    // Days later, the same browser is still signed in.
+    const back = await request(app).post(`${API}/auth/user/refresh`).set('Cookie', first).set('User-Agent', UA).expect(200);
+    expect(back.body.data.account.name).toBe('Closer');
+    const third = refreshCookie(back.headers['set-cookie'], 'user');
+
+    // Once the newest token has been used, replaying an old one is still treated as theft.
+    await request(app).post(`${API}/auth/user/refresh`).set('Cookie', third).set('User-Agent', UA).expect(200);
+    await Session.updateMany({ revokedReason: 'rotated' }, { revokedAt: new Date(Date.now() - 60_000) });
+    const replay = await request(app).post(`${API}/auth/user/refresh`).set('Cookie', first).set('User-Agent', UA).expect(401);
+    expect(replay.body.error.code).toBe('SESSION_REVOKED');
+  });
+
+  it('treats a lost-response replay from a different browser as theft', async () => {
+    const { cookie } = await otpSignIn(app, { phone: '9000000013', audience: 'user', register: { name: 'Victim' } });
+    const first = refreshCookie(cookie, 'user');
+    await request(app).post(`${API}/auth/user/refresh`).set('Cookie', first).set('User-Agent', 'Browser A').expect(200);
+    await Session.updateMany({ revokedReason: 'rotated' }, { revokedAt: new Date(Date.now() - 60_000) });
+    const res = await request(app).post(`${API}/auth/user/refresh`).set('Cookie', first).set('User-Agent', 'Browser B').expect(401);
+    expect(res.body.error.code).toBe('SESSION_REVOKED');
+  });
+
+  it('sets a readable 30-day session hint cookie next to the refresh cookie and clears it on logout', async () => {
+    const { cookie } = await otpSignIn(app, { phone: '9000000014', audience: 'user', register: { name: 'Hinted' } });
+    const hint = cookie.find((c) => c.startsWith('tb_s_user='));
+    expect(hint).toMatch(/Path=\/;/);
+    expect(hint).not.toMatch(/HttpOnly/i);
+    const expires = new Date(hint.match(/Expires=([^;]+)/)[1]);
+    expect(expires.getTime() - Date.now()).toBeGreaterThan(29 * 24 * 3600_000);
+
+    const out = await request(app).post(`${API}/auth/user/logout`).set('Cookie', refreshCookie(cookie, 'user')).expect(204);
+    expect(out.headers['set-cookie'].find((c) => c.startsWith('tb_s_user=;'))).toBeTruthy();
+  });
+
   it('logout revokes the session', async () => {
     const { cookie } = await otpSignIn(app, { phone: '9000000011', audience: 'user', register: { name: 'Leaver' } });
     const c = refreshCookie(cookie, 'user');

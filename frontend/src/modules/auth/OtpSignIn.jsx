@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { ArrowRight, Mail, PencilLine, ShieldCheck, Smartphone } from 'lucide-react'
+import { ArrowRight, PencilLine, ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { one, publicApi } from '@/core/api/http'
 import { parseApiError } from '@/core/api/errors'
@@ -8,7 +8,6 @@ import { formatPhone } from '@/core/lib/format'
 import { email as emailSchema, phone10 } from '@/core/lib/validators'
 import { Button } from '@/ui/Button'
 import { Alert } from '@/ui/Card'
-import { SegmentedControl } from '@/ui/Controls'
 import { Input } from '@/ui/Field'
 import { OtpInput, PhoneInput } from '@/ui/inputs'
 import { track } from '@/core/analytics/ga'
@@ -30,28 +29,13 @@ function useCountdown() {
   ]
 }
 
-const CHANNELS = [
-  {
-    value: 'phone',
-    label: (
-      <span className="inline-flex items-center gap-1.5">
-        <Smartphone className="size-4" /> Mobile
-      </span>
-    ),
-  },
-  {
-    value: 'email',
-    label: (
-      <span className="inline-flex items-center gap-1.5">
-        <Mail className="size-4" /> Email
-      </span>
-    ),
-  },
-]
+/** Email is sign-in only, for accounts that already have one; nobody signs up by email. */
+const NEEDS_PHONE = new Set(['EMAIL_NOT_REGISTERED', 'SELLER_EMAIL_NOT_FOUND', 'PHONE_REQUIRED'])
 
 /**
- * One-time-code sign-in for customers and vendors, by mobile number or email.
- * Existing account → signed in (onAuthenticated). New → onOnboarding({ onboardingToken, phone?, email? }).
+ * One-time-code sign-in for customers and vendors by mobile number. Accounts that already have an
+ * email can also sign in with it. Existing account → signed in (onAuthenticated).
+ * New mobile number → onOnboarding({ onboardingToken, phone }).
  *
  * @param {{ audience: 'user'|'vendor', onAuthenticated: (account) => void,
  *   onOnboarding: (v: { onboardingToken: string, phone?: string, email?: string }) => void }} props
@@ -133,7 +117,6 @@ export function OtpSignIn({ audience, onAuthenticated, onOnboarding }) {
     const ready = channel === 'phone' ? phone.length === 10 : email.includes('@')
     return (
       <form onSubmit={submitTarget} className="flex flex-col gap-4" noValidate>
-        <SegmentedControl value={channel} onChange={switchTo} options={CHANNELS} className="self-start" />
         <div className="flex flex-col gap-1.5">
           <label htmlFor="otp-target" className="text-sm font-medium text-slate-800">
             {channel === 'phone' ? 'Mobile number' : 'Email address'}
@@ -154,7 +137,20 @@ export function OtpSignIn({ audience, onAuthenticated, onOnboarding }) {
             />
           )}
         </div>
-        {error && <Alert tone="danger">{error}</Alert>}
+        {error && (
+          <Alert
+            tone="danger"
+            action={
+              NEEDS_PHONE.has(errorCode) && (
+                <Button size="sm" variant="outline" onClick={() => switchTo('phone')}>
+                  Use mobile number
+                </Button>
+              )
+            }
+          >
+            {error}
+          </Alert>
+        )}
         <Button type="submit" size="lg" loading={send.isPending} disabled={!ready}>
           Get code <ArrowRight />
         </Button>
@@ -163,6 +159,12 @@ export function OtpSignIn({ audience, onAuthenticated, onOnboarding }) {
           {channel === 'phone'
             ? 'We’ll text a 6-digit code. Standard SMS rates may apply.'
             : 'We’ll email you a 6-digit code. Check your spam folder if it doesn’t arrive.'}
+        </p>
+        <p className="text-center text-sm text-slate-500">
+          {channel === 'phone' ? 'Registered with an email address? ' : 'New here? Accounts are created with a mobile number. '}
+          <button type="button" className="font-medium text-primary hover:underline" onClick={() => switchTo(channel === 'phone' ? 'email' : 'phone')}>
+            {channel === 'phone' ? 'Sign in with email' : 'Use mobile number'}
+          </button>
         </p>
       </form>
     )
@@ -198,7 +200,7 @@ export function OtpSignIn({ audience, onAuthenticated, onOnboarding }) {
         <Alert
           tone="danger"
           action={
-            errorCode === 'SELLER_EMAIL_NOT_FOUND' && (
+            NEEDS_PHONE.has(errorCode) && (
               <Button size="sm" variant="outline" onClick={() => switchTo('phone')}>
                 Use mobile number
               </Button>
