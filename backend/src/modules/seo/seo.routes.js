@@ -31,7 +31,7 @@ async function loadTemplate() {
 /** Plain, semantic markup of the page's main content. React replaces it as soon as the app starts. */
 function renderContent(c) {
   if (!c) return '';
-  const parts = ['<main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">'];
+  const parts = ['<main class="ssr-shell">'];
   if (c.breadcrumbs?.length) {
     parts.push(`<nav aria-label="Breadcrumb"><a href="/">Home</a>${c.breadcrumbs.map((b) => ` › ${link(b)}`).join('')}</nav>`);
   }
@@ -118,6 +118,14 @@ function verificationTags(v) {
     .join('\n    ');
 }
 
+/**
+ * The crawler copy stays in the document but out of sight, so visitors don't see a flash of unstyled text
+ * before the app replaces it. Without JavaScript it is shown, since then it is the whole page.
+ */
+const SHELL_STYLE =
+  '<style data-ssr>.ssr-shell{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>\n    ' +
+  '<noscript><style>.ssr-shell{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;max-width:80rem;margin:0 auto;padding:1.5rem 1rem}</style></noscript>';
+
 function renderPage(html, page, favicon, verification) {
   const icon = faviconTag(favicon);
   const verify = page.status === 404 ? '' : verificationTags(verification);
@@ -125,7 +133,7 @@ function renderPage(html, page, favicon, verification) {
     .replace(/<link\s+id="app-favicon"[^>]*>/i, (tag) => icon ?? tag)
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\s+name="description"[^>]*>/i, '')
-    .replace('</head>', `  ${renderHead(page)}${verify ? `\n    ${verify}` : ''}\n  </head>`)
+    .replace('</head>', `  ${renderHead(page)}${verify ? `\n    ${verify}` : ''}\n    ${SHELL_STYLE}\n  </head>`)
     .replace(/<div id="root"><\/div>/, `<div id="root">${renderContent(page.content)}</div>`);
 }
 
