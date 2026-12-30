@@ -7,7 +7,7 @@ function buildProvider() {
   switch (env.SMS_PROVIDER) {
     case 'smsindiahub':
       return createSmsIndiaHubProvider({
-        baseUrl: env.SMSINDIAHUB_BASE_URL,
+        baseUrl: env.SMS_INDIA_HUB_URL ?? env.SMSINDIAHUB_BASE_URL,
         apiKey: env.SMSINDIAHUB_API_KEY,
         senderId: env.SMSINDIAHUB_SENDER_ID,
         channel: env.SMSINDIAHUB_CHANNEL,
@@ -41,7 +41,7 @@ export const smsService = {
       minutes: Math.round(env.OTP_TTL_SECONDS / 60),
     });
     const result = await provider.send({ to, text, templateId: env.SMSINDIAHUB_OTP_TEMPLATE_ID });
-    logger.debug({ to, provider: result.provider, messageId: result.messageId }, 'OTP SMS sent');
+    logger.debug({ to: to.slice(-4), provider: result.provider, messageId: result.messageId }, 'OTP SMS sent');
     return result;
   },
 

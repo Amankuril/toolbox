@@ -21,7 +21,7 @@ if (!/^[6-9]\d{9}$/.test(phone)) {
 let provider;
 try {
   provider = createSmsIndiaHubProvider({
-    baseUrl: env.SMSINDIAHUB_BASE_URL,
+    baseUrl: env.SMS_INDIA_HUB_URL ?? env.SMSINDIAHUB_BASE_URL,
     apiKey: env.SMSINDIAHUB_API_KEY,
     senderId: env.SMSINDIAHUB_SENDER_ID,
     channel: env.SMSINDIAHUB_CHANNEL,
@@ -39,15 +39,14 @@ console.log(
   env.SMS_PROVIDER,
   env.SMS_PROVIDER === 'smsindiahub' ? '' : ' <- the app itself still uses this; set smsindiahub to send real OTPs',
 );
+console.log('Sending via     :', new URL(env.SMS_INDIA_HUB_URL ?? env.SMSINDIAHUB_BASE_URL).host);
 console.log('Sender ID (sid) :', env.SMSINDIAHUB_SENDER_ID);
 console.log('DLT template ID :', env.SMSINDIAHUB_OTP_TEMPLATE_ID || '(none)');
 console.log(`Sending OTP ${otp} to +91${phone} ...`);
 
 try {
   const result = await smsService.sendOtp(`+91${phone}`, otp);
-  console.log(
-    `\nAccepted by SMSIndiaHub${result.messageId ? ` (message id ${result.messageId})` : ''}${result.unverified ? ' - unrecognised reply, treated as accepted' : ''}.`,
-  );
+  console.log(`\nAccepted by SMSIndiaHub${result.messageId ? ` (message id ${result.messageId})` : ''}.`);
   console.log('If nothing arrives within a minute, check the delivery report for this number in the SMSIndiaHub panel.');
   process.exit(0);
 } catch (err) {

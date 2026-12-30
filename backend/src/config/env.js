@@ -117,6 +117,9 @@ const schema = z
 
     SMS_PROVIDER: z.enum(['console', 'smsindiahub']).default('console'),
     SMSINDIAHUB_BASE_URL: z.url().default('https://cloud.smsindiahub.in/vendorsms/pushsms.aspx'),
+    // Cloudflare Worker that relays to SMSIndiaHub, for servers that can't reach it directly. Host only,
+    // e.g. https://sms-relay.example.workers.dev. Overrides SMSINDIAHUB_BASE_URL; blank = connect directly.
+    SMS_INDIA_HUB_URL: z.preprocess((v) => (typeof v === 'string' && v.trim()) || undefined, z.url().optional()),
     SMSINDIAHUB_API_KEY: z.string().optional(),
     SMSINDIAHUB_SENDER_ID: z.string().optional(),
     // Gateway id ("gwid"); 2 = transactional.
